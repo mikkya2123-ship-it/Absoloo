@@ -2,7 +2,7 @@ import http from 'node:http'
 import fs from 'node:fs'
 import path from 'node:path'
 
-const PORT = process.env.RELAXCODE_DEBUG_PORT || process.env.EASYCODE_DEBUG_PORT || '9222'
+const PORT = process.env.ABSOLOO_DEBUG_PORT || process.env.EASYCODE_DEBUG_PORT || '9222'
 const WORKSPACE = process.env.SMOKE_WORKSPACE || 'D:\\Project\\EasyCode'
 const FILE_NAME = process.env.SMOKE_FILE || 'package.json'
 const EXPAND_FOLDER = process.env.SMOKE_EXPAND || ''
@@ -26,11 +26,11 @@ let toolCallCount = 0
 /** Every request body the mock received — the harness reads what really went out. */
 const requestLog = []
 
-// The profile folder is named after the app: `relaxcode` now, `easycode` before
+// The profile folder is named after the app: `absoloo` now, `easycode` before
 // the rename. Whichever one holds the file is the one the app is using.
 const SETTINGS_FILE = (() => {
   const appData = process.env.APPDATA || ''
-  const current = path.join(appData, 'relaxcode', 'settings.json')
+  const current = path.join(appData, 'absoloo', 'settings.json')
   const legacy = path.join(appData, 'easycode', 'settings.json')
   if (fs.existsSync(current) || !fs.existsSync(legacy)) return current
   return legacy
@@ -593,7 +593,7 @@ async function main() {
   let storesMounted = false
   for (let attempt = 0; attempt < 60; attempt++) {
     try {
-      storesMounted = await evaluate('!!(window.__relaxcode && window.__relaxcode.chat && window.__relaxcode.ui && window.__relaxcode.editor)')
+      storesMounted = await evaluate('!!(window.__absoloo && window.__absoloo.chat && window.__absoloo.ui && window.__absoloo.editor)')
     } catch {
       // page navigated between polls — keep waiting
       storesMounted = false
@@ -608,7 +608,7 @@ async function main() {
   // killed before its cleanup can also leave its throwaway chat behind; report
   // it (the harness never deletes chats it does not own).
   const preflight = await evaluate(`(async () => {
-    const store = window.__relaxcode?.chat
+    const store = window.__absoloo?.chat
     if (!store) return 'no chat store'
     const before = store.getState().chats.filter((chat) => chat.streaming).length
     for (const chat of store.getState().chats) {
@@ -630,7 +630,7 @@ async function main() {
   const fileJs = JSON.stringify(FILE_NAME)
 
   const openResult = await evaluate(`(async () => {
-    const s = window.__relaxcode
+    const s = window.__absoloo
     if (!s) return 'ERROR: stores not exposed (not dev build?)'
     const ok = await s.ui.getState().openRecent(${workspaceJs})
     return 'openRecent -> ' + ok
@@ -673,7 +673,7 @@ async function main() {
 
   const editorResult = await evaluate(`(async () => {
     await new Promise((r) => setTimeout(r, 6000))
-    const ed = window.__relaxcode.editor.getState()
+    const ed = window.__absoloo.editor.getState()
     const monacoEl = document.querySelector('.monaco-editor')
     const lineEl = document.querySelector('.view-line')
     const paneEl = monacoEl?.parentElement
@@ -690,7 +690,7 @@ async function main() {
   stepResults.push(editorResult)
 
   const editResult = await evaluate(`(async () => {
-    const ed = window.__relaxcode.editor
+    const ed = window.__absoloo.editor
     const active = ed.getState().activePath
     if (!active) return 'ERROR: no active file'
     const original = ed.getState().files.find((f) => f.path === active).content
@@ -712,7 +712,7 @@ async function main() {
   log('edit+save roundtrip', editResult)
   stepResults.push(editResult)
 
-  const versionResult = await evaluate('window.__relaxcode.ui.getState().workspace?.path')
+  const versionResult = await evaluate('window.__absoloo.ui.getState().workspace?.path')
   log('workspace in store', versionResult)
 
   if (SMOKE_CHAT) {
@@ -726,20 +726,20 @@ async function main() {
     let previousThinking = null
     try {
       const setupResult = await evaluate(`(async () => {
-        const res = await window.relaxcode.settings.set({
+        const res = await window.absoloo.settings.set({
           baseUrl: '${MOCK_BASE}',
           apiKey: 'test-key',
           model: 'test-model-a',
           approvalMode: 'ask'
         })
-        await window.__relaxcode.settings.getState().load()
+        await window.__absoloo.settings.getState().load()
         return res.ok ? 'settings saved' : 'ERROR: settings ' + res.error
       })()`)
       log('chat: settings', setupResult)
       stepResults.push(setupResult)
 
       const modelsResult = await evaluate(`(async () => {
-        const r = await window.relaxcode.models.list()
+        const r = await window.absoloo.models.list()
         return r.ok ? 'models: ' + r.models.map((m) => m.id).join(', ') : 'ERROR: models ' + r.error
       })()`)
       log('chat: models', modelsResult)
@@ -748,7 +748,7 @@ async function main() {
       // Every chat step below must run in its own chat: the harness may never
       // write test messages into whatever conversation the user had open.
       const smokeChatInfo = await evaluate(`(() => {
-        const store = window.__relaxcode.chat
+        const store = window.__absoloo.chat
         const previous = store.getState().activeChatId
         const previousCount = store.getState().chats.length
         const id = store.getState().newChat()
@@ -812,7 +812,7 @@ async function main() {
       }
 
       const pickerResult = await evaluate(`(async () => {
-        const modelOf = () => window.__relaxcode.settings.getState().settings?.model
+        const modelOf = () => window.__absoloo.settings.getState().settings?.model
         // Radix opens a menu and selects an item on pointerdown, not on click.
         const press = (el) => {
           const opts = { bubbles: true, cancelable: true, button: 0, ctrlKey: false, pointerType: 'mouse' }
@@ -907,7 +907,7 @@ async function main() {
       }
 
       const chatsResult = await evaluate(`(async () => {
-        const store = window.__relaxcode.chat
+        const store = window.__absoloo.chat
         const state = () => store.getState()
         const totalBefore = state().chats.length
         const first = state().activeChatId
@@ -1017,7 +1017,7 @@ async function main() {
       }
 
       const badKeyResult = await evaluate(`(async () => {
-        const r = await window.relaxcode.models.list({ baseUrl: '${MOCK_BASE}', apiKey: 'wrong-key' })
+        const r = await window.absoloo.models.list({ baseUrl: '${MOCK_BASE}', apiKey: 'wrong-key' })
         return r.ok ? 'ERROR: bad key accepted' : 'rejected as expected (' + r.error.slice(0, 40) + ')'
       })()`)
       log('chat: bad key', badKeyResult)
@@ -1025,7 +1025,7 @@ async function main() {
 
       const PING_TEXT = 'Привет, мир! 😀 Ёё «тест»'
       const streamResult = await evaluate(`(async () => {
-        const store = window.__relaxcode.chat
+        const store = window.__absoloo.chat
         const ok = await store.getState().send(${JSON.stringify(PING_TEXT)})
         if (!ok) return 'ERROR: send returned false'
         const deadline = Date.now() + 15000
@@ -1050,7 +1050,7 @@ async function main() {
       }
 
       const abortResult = await evaluate(`(async () => {
-        const store = window.__relaxcode.chat
+        const store = window.__absoloo.chat
         const LONG_TEXT = 'второе сообщение '.repeat(8)
         const contentAt = () => {
           const state = store.getState()
@@ -1083,7 +1083,7 @@ async function main() {
       }
 
       const denyResult = await evaluate(`(async () => {
-        const store = window.__relaxcode.chat
+        const store = window.__absoloo.chat
         const ok = await store.getState().send('TOOLTEST deny')
         if (!ok) return 'ERROR: deny send returned false'
         const deadline = Date.now() + 15000
@@ -1126,7 +1126,7 @@ async function main() {
       }
 
       const allowResult = await evaluate(`(async () => {
-        const store = window.__relaxcode.chat
+        const store = window.__absoloo.chat
         const ok = await store.getState().send('TOOLTEST allow')
         if (!ok) return 'ERROR: allow send returned false'
         const deadline = Date.now() + 15000
@@ -1181,14 +1181,14 @@ async function main() {
       // mock stdio server through the real import/trust/connect API, the model
       // calls its echo tool, and the flattened result must come back.
       const mcpSetup = await evaluate(`(async () => {
-        const imp = await window.relaxcode.mcp.import(JSON.stringify({
+        const imp = await window.absoloo.mcp.import(JSON.stringify({
           mcpServers: { smokemcp: { command: ${JSON.stringify(process.execPath)}, args: [${JSON.stringify(MOCK_MCP_PATH)}] } }
         }))
         if (!imp.ok) return 'ERROR: import ' + imp.error
-        await window.relaxcode.mcp.trust('smokemcp')
-        const conn = await window.relaxcode.mcp.connect('smokemcp')
+        await window.absoloo.mcp.trust('smokemcp')
+        const conn = await window.absoloo.mcp.connect('smokemcp')
         if (!conn.ok) return 'ERROR: connect ' + (conn.error ?? '')
-        const server = (await window.relaxcode.mcp.list()).find((s) => s.config.name === 'smokemcp')
+        const server = (await window.absoloo.mcp.list()).find((s) => s.config.name === 'smokemcp')
         return { status: server?.status, tools: (server?.tools ?? []).map((tool) => tool.name) }
       })()`)
       log('mcp: mock server', mcpSetup)
@@ -1204,11 +1204,11 @@ async function main() {
       }
 
       await evaluate(
-        `window.relaxcode.settings.set({ tools: { alwaysAllow: ['mcp__smokemcp__echo'] } })`
+        `window.absoloo.settings.set({ tools: { alwaysAllow: ['mcp__smokemcp__echo'] } })`
       )
 
       const mcpChat = await evaluate(`(async () => {
-        const store = window.__relaxcode.chat
+        const store = window.__absoloo.chat
         const ok = await store.getState().send('MCPCPTEST')
         if (!ok) return 'ERROR: mcp send returned false'
         const deadline = Date.now() + 20000
@@ -1237,11 +1237,11 @@ async function main() {
         stepResults.push('ERROR: mcp agent call unexpected: ' + JSON.stringify(mcpChat))
       }
 
-      await evaluate(`window.relaxcode.settings.set({ tools: { alwaysAllow: [] } })`)
-      await evaluate(`window.relaxcode.mcp.remove('smokemcp')`)
+      await evaluate(`window.absoloo.settings.set({ tools: { alwaysAllow: [] } })`)
+      await evaluate(`window.absoloo.mcp.remove('smokemcp')`)
 
       const todoResult = await evaluate(`(async () => {
-        const store = window.__relaxcode.chat
+        const store = window.__absoloo.chat
         const ok = await store.getState().send('TODOTEST')
         if (!ok) return 'ERROR: todo send returned false'
         const deadline = Date.now() + 15000
@@ -1270,7 +1270,7 @@ async function main() {
       }
 
       const textCallResult = await evaluate(`(async () => {
-        const store = window.__relaxcode.chat
+        const store = window.__absoloo.chat
         const ok = await store.getState().send('TEXTTEST')
         if (!ok) return 'ERROR: text-call send returned false'
         let deadline = Date.now() + 30000
@@ -1325,7 +1325,7 @@ async function main() {
       }
 
       const retryResult = await evaluate(`(async () => {
-        const store = window.__relaxcode.chat
+        const store = window.__absoloo.chat
         const ok = await store.getState().send('RETRYTEST')
         if (!ok) return 'ERROR: retry send returned false'
         let deadline = Date.now() + 60000
@@ -1386,7 +1386,7 @@ async function main() {
       }
 
       const runResult = await evaluate(`(async () => {
-        const store = window.__relaxcode.chat
+        const store = window.__absoloo.chat
         const ok = await store.getState().send('RUNTEST')
         if (!ok) return 'ERROR: run send returned false'
         let deadline = Date.now() + 40000
@@ -1470,7 +1470,7 @@ async function main() {
       }
 
       const askResult = await evaluate(`(async () => {
-        const store = window.__relaxcode.chat
+        const store = window.__absoloo.chat
         const ok = await store.getState().send('ASKTEST')
         if (!ok) return 'ERROR: ask send returned false'
         const deadline = Date.now() + 15000
@@ -1511,7 +1511,7 @@ async function main() {
       }
 
       const serverResult = await evaluate(`(async () => {
-        const store = window.__relaxcode.chat
+        const store = window.__absoloo.chat
         const ok = await store.getState().send('SERVERTEST')
         if (!ok) return 'ERROR: server send returned false'
         let deadline = Date.now() + 60000
@@ -1575,7 +1575,7 @@ async function main() {
       }
 
       const stopResult = await evaluate(`(async () => {
-        const store = window.__relaxcode.chat
+        const store = window.__absoloo.chat
         const target = store.getState().processes.find((p) => p.port === 4599)
         if (!target) return 'ERROR: process not in store'
         store.getState().stopProcess(target.id)
@@ -1643,7 +1643,7 @@ async function main() {
       }
 
       const lieResult = await evaluate(`(async () => {
-        const store = window.__relaxcode.chat
+        const store = window.__absoloo.chat
         const ok = await store.getState().send('LIARTEST')
         if (!ok) return 'ERROR: lie send returned false'
         const deadline = Date.now() + 30000
@@ -1676,7 +1676,7 @@ async function main() {
 
       const stopByPort = async (port) => {
         await evaluate(`(async () => {
-          const store = window.__relaxcode.chat
+          const store = window.__absoloo.chat
           const target = store.getState().processes.find((p) => p.port === ${port})
           if (target) store.getState().stopProcess(target.id)
           await new Promise((r) => setTimeout(r, 1500))
@@ -1685,7 +1685,7 @@ async function main() {
       }
 
       const guessResult = await evaluate(`(async () => {
-        const store = window.__relaxcode.chat
+        const store = window.__absoloo.chat
         const ok = await store.getState().send('GUESSPORT')
         if (!ok) return 'ERROR: guess send returned false'
         const deadline = Date.now() + 90000
@@ -1738,7 +1738,7 @@ async function main() {
       await stopByPort(3096)
 
       const ipv6Result = await evaluate(`(async () => {
-        const store = window.__relaxcode.chat
+        const store = window.__absoloo.chat
         const ok = await store.getState().send('IPV6TEST')
         if (!ok) return 'ERROR: ipv6 send returned false'
         const deadline = Date.now() + 60000
@@ -1779,7 +1779,7 @@ async function main() {
       // A model that runs a tool and then returns an empty step must not leave
       // the user with a bare tool card: the agent asks once more for the answer.
       const emptyOnceResult = await evaluate(`(async () => {
-        const store = window.__relaxcode.chat
+        const store = window.__absoloo.chat
         const ok = await store.getState().send('EMPTYTEST')
         if (!ok) return 'ERROR: empty send returned false'
         const deadline = Date.now() + 30000
@@ -1814,7 +1814,7 @@ async function main() {
       // A model that never writes anything: the run has to say so instead of
       // ending in silence.
       const emptyAlwaysResult = await evaluate(`(async () => {
-        const store = window.__relaxcode.chat
+        const store = window.__absoloo.chat
         const ok = await store.getState().send('EMPTYALWAYS')
         if (!ok) return 'ERROR: always-empty send returned false'
         const deadline = Date.now() + 30000
@@ -1852,7 +1852,7 @@ async function main() {
       // HTTP 402 from the provider: the raw JSON must be replaced by a sentence
       // that names the real cause (this is what a real GenAPI run returned).
       const balanceResult = await evaluate(`(async () => {
-        const store = window.__relaxcode.chat
+        const store = window.__absoloo.chat
         const ok = await store.getState().send('BALANCETEST')
         if (!ok) return 'ERROR: balance send returned false'
         const deadline = Date.now() + 30000
@@ -1891,7 +1891,7 @@ async function main() {
       // provider that refuses the parameter must be reported honestly.
       previousThinking = await evaluate(`window.localStorage.getItem('relaxcode.chatThinking')`)
       const thinkingResult = await evaluate(`(async () => {
-        const store = window.__relaxcode.chat
+        const store = window.__absoloo.chat
         const wait = (ms) => new Promise((r) => setTimeout(r, ms))
         const chip = () => document.querySelector('[data-testid="chat-thinking"]')
         const sheet = () => document.querySelector('[data-testid="thinking-slider"]')
@@ -2295,8 +2295,8 @@ async function main() {
       // Token saving: the three modes change what really goes out, and the mode
       // with the tightest window must still keep the goal and the step in flight.
       const savingResult = await evaluate(`(async () => {
-        const store = window.__relaxcode.chat
-        const settings = window.__relaxcode.settings
+        const store = window.__absoloo.chat
+        const settings = window.__absoloo.settings
         const wait = (ms) => new Promise((r) => setTimeout(r, ms))
         const agent = settings.getState().settings.agent
         const beforeSaving = agent.tokenSaving
@@ -2331,7 +2331,7 @@ async function main() {
 
         const setMode = async (mode, history, model) => {
           const current = settings.getState().settings.agent
-          await window.relaxcode.settings.set({
+          await window.absoloo.settings.set({
             agent: { ...current, tokenSaving: mode, historyMessages: history },
             model: model
           })
@@ -2498,8 +2498,8 @@ async function main() {
       // The settings screen: rendered from the catalogue, searchable, and every
       // change lands in the live store and in the interface right away.
       const settingsUiResult = await evaluate(`(async () => {
-        const store = window.__relaxcode.settings
-        const ui = window.__relaxcode.ui
+        const store = window.__absoloo.settings
+        const ui = window.__absoloo.ui
         const wait = (ms) => new Promise((r) => setTimeout(r, ms))
         ui.getState().openSettings()
         let screen = null
@@ -2774,19 +2774,19 @@ async function main() {
           fs.writeFileSync(`${base}-chat.png`, Buffer.from(chatShot.result.data, 'base64'))
           log('screenshot saved', `${base}-chat.png`)
         }
-        await evaluate(`window.__relaxcode.ui.getState().openSettings()`)
+        await evaluate(`window.__absoloo.ui.getState().openSettings()`)
         await new Promise((r) => setTimeout(r, 1200))
         const settingsShot = await send('Page.captureScreenshot', { format: 'png' })
         if (settingsShot.result?.data) {
           fs.writeFileSync(`${base}-settings.png`, Buffer.from(settingsShot.result.data, 'base64'))
           log('screenshot saved', `${base}-settings.png`)
         }
-        await evaluate(`window.__relaxcode.ui.getState().closeSettings()`)
+        await evaluate(`window.__absoloo.ui.getState().closeSettings()`)
       }
     } finally {
       // Throw the smoke chat away and give the user back the chat they had open.
       const chatCleanup = await evaluate(`(() => {
-        const store = window.__relaxcode.chat
+        const store = window.__absoloo.chat
         const id = ${JSON.stringify(smokeChatId)}
         const previous = ${JSON.stringify(smokeChatPrevious)}
         if (id) store.getState().deleteChat(id)
@@ -2819,7 +2819,7 @@ async function main() {
         stepResults.push('ERROR: settings file not restored from backup')
       }
       const restoreResult = await evaluate(`(async () => {
-        await window.__relaxcode.settings.getState().load()
+        await window.__absoloo.settings.getState().load()
         return 'settings store reloaded'
       })()`)
       log('chat: restore', restoreResult)

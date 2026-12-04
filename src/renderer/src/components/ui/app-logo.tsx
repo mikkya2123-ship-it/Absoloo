@@ -1,7 +1,6 @@
 import type { JSX } from 'react'
 import darkLogo from '@/assets/app-logo-dark.png'
 import lightLogo from '@/assets/app-logo-light.png'
-import mascot from '@/assets/app-mascot.svg'
 import { cn } from '@/lib/utils'
 
 interface AppLogoProps {
@@ -9,27 +8,11 @@ interface AppLogoProps {
 }
 
 export function AppMascot({ className }: AppLogoProps): JSX.Element {
-  return (
-    <span
-      aria-hidden="true"
-      className={cn('inline-block shrink-0 bg-foreground', className)}
-      style={{
-        WebkitMaskImage: `url(${mascot})`,
-        WebkitMaskPosition: 'center',
-        WebkitMaskRepeat: 'no-repeat',
-        WebkitMaskSize: 'contain',
-        maskImage: `url(${mascot})`,
-        maskPosition: 'center',
-        maskRepeat: 'no-repeat',
-        maskSize: 'contain'
-      }}
-    />
-  )
+  return <AppLogo className={cn('shrink-0 object-contain', className)} />
 }
 
 /**
- * The mark ships in two drawings: light strokes for the dark theme and dark
- * strokes for the light one. Both are rendered and `.dark` on <html> decides
+ * The mark ships in variants for dark and light themes. The `.dark` class decides
  * which one is visible, so `system` follows the app theme too.
  */
 export function AppLogo({ className }: AppLogoProps): JSX.Element {

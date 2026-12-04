@@ -74,7 +74,7 @@ export function ChatRail(): JSX.Element {
   // The folder list is kept by the main process; it is only read when the menu
   // is actually opened, so a slow disk never delays the first paint.
   const loadRecent = (): void => {
-    void window.relaxcode.workspace
+    void window.absoloo.workspace
       .recentList()
       .then(setRecent)
       .catch(() => setRecent([]))

@@ -14,14 +14,14 @@ import { logEvent } from './logger'
  */
 
 const OWNER = 'mikkya2123-ship-it'
-const REPO = 'RelaxCode'
+const REPO = 'Absoloo'
 
 const FIRST_CHECK_DELAY_MS = 8_000
 const CHECK_EVERY_MS = 90 * 60 * 1000
 const RETRY_AFTER_FAILURE_MS = 30 * 60 * 1000
 
-/** A dev preview of the whole flow: RELAXCODE_UPDATE_DEMO=1 npm run dev. */
-const DEMO = !app.isPackaged && process.env.RELAXCODE_UPDATE_DEMO === '1'
+/** A dev preview of the whole flow: ABSOLOO_UPDATE_DEMO=1 npm run dev. */
+const DEMO = !app.isPackaged && process.env.ABSOLOO_UPDATE_DEMO === '1'
 
 function initialState(): UpdateState {
   return {

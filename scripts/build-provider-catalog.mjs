@@ -2,7 +2,7 @@
  * Regenerates src/shared/provider-catalog.ts from the models.dev registry.
  *
  * The registry is a community catalogue of providers, their OpenAI-compatible
- * endpoints and the models behind them. RelaxCode speaks the OpenAI protocol, so
+ * endpoints and the models behind them. Absoloo speaks the OpenAI protocol, so
  * only providers with a compatible endpoint are kept; the rest are dropped
  * instead of being offered as something that would not work.
  *

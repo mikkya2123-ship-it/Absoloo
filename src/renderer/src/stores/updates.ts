@@ -20,26 +20,26 @@ export const useUpdatesStore = create<UpdatesState>((set) => ({
   apply: (state) => set({ state }),
 
   check: async () => {
-    set({ state: await window.relaxcode.updates.check() })
+    set({ state: await window.absoloo.updates.check() })
   },
 
   download: async () => {
-    set({ state: await window.relaxcode.updates.download() })
+    set({ state: await window.absoloo.updates.download() })
   },
 
   install: async () => {
-    await window.relaxcode.updates.install()
+    await window.absoloo.updates.install()
   }
 }))
 
 /** Subscribes to the main process; returns the unsubscribe callback. */
 export function subscribeUpdates(): () => void {
   const apply = (state: UpdateState): void => useUpdatesStore.getState().apply(state)
-  void window.relaxcode.updates
+  void window.absoloo.updates
     .get()
     .then(apply)
     .catch(() => {
       // The bridge is absent only in a broken build; the button stays hidden.
     })
-  return window.relaxcode.updates.onState(apply)
+  return window.absoloo.updates.onState(apply)
 }

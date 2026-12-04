@@ -83,7 +83,7 @@ function settingsPath(): string {
 }
 
 /**
- * The app was called EasyCode until the RelaxCode rename, and Electron derives
+ * Earlier versions used EasyCode and RelaxCode, and Electron derives
  * the profile folder from the package name — so a renamed install would start
  * with an empty profile and lose every chat. Copy the old profile over once,
  * before Chromium opens it.
@@ -92,12 +92,17 @@ function migrateLegacyData(): void {
   try {
     const file = settingsPath()
     const profile = dirname(file)
-    const legacyProfile = join(dirname(profile), 'easycode')
-    if (!existsSync(legacyProfile) || legacyProfile === profile) return
+    if (existsSync(file)) return
+    const legacyName = ['relaxcode', 'RelaxCode', 'easycode'].find((name) =>
+      existsSync(join(dirname(profile), name, 'settings.json'))
+    )
+    if (!legacyName) return
+    const legacyProfile = join(dirname(profile), legacyName)
 
     mkdirSync(profile, { recursive: true })
     if (!existsSync(file)) copyIfPresent(join(legacyProfile, 'settings.json'), file)
-    copyIfPresent(join(legacyProfile, 'easycode.log'), join(profile, 'relaxcode.log'))
+    copyIfPresent(join(legacyProfile, 'easycode.log'), join(profile, 'absoloo.log'))
+    copyIfPresent(join(legacyProfile, 'relaxcode.log'), join(profile, 'absoloo.log'))
     // Chats, theme, locale and panel sizes live in localStorage, which the
     // browser keeps inside the profile folder.
     const localStorage = join(profile, 'Local Storage')
@@ -113,6 +118,14 @@ function migrateLegacyData(): void {
     // "Missing Authentication header". Only a profile that has none of its own
     // gets the old one, so a working key store is never overwritten.
     copyIfPresent(join(legacyProfile, 'Local State'), join(profile, 'Local State'))
+    for (const name of [
+      'mcp.json', 'team.json', 'team-me.json', 'project-notes.json', 'schedules.json',
+      'task-queue.json', 'model-memory.json', 'backups', 'snapshots', 'playbooks', 'exchanges'
+    ]) {
+      const source = join(legacyProfile, name)
+      const destination = join(profile, name)
+      if (existsSync(source) && !existsSync(destination)) cpSync(source, destination, { recursive: true })
+    }
   } catch {
     // A failed migration is not fatal: the app simply starts from defaults.
   }

@@ -1,5 +1,5 @@
-!include "D:\Project\RelaxCode\node_modules\app-builder-lib\templates\nsis\include\StdUtils.nsh"
-!addincludedir "D:\Project\RelaxCode\node_modules\app-builder-lib\templates\nsis\include"
+!include "D:\Project\Absoloo\node_modules\app-builder-lib\templates\nsis\include\StdUtils.nsh"
+!addincludedir "D:\Project\Absoloo\node_modules\app-builder-lib\templates\nsis\include"
 !macro _isUpdated _a _b _t _f
   ${StdUtils.TestParameter} $R9 "updated"
   StrCmp "$R9" "true" `${_t}` `${_f}`
@@ -75,10 +75,10 @@
 !include "C:\Users\Misha\AppData\Local\Temp\t-Nr4m4o\3-messages.nsh"
 !addplugindir /x86-unicode "C:\Users\Misha\AppData\Local\electron-builder\Cache\nsis-resources-3.4.1\nsis-resources-3.4.1-2jx2y\plugins\x86-unicode"
 !macro licensePage
-  !insertmacro MUI_PAGE_LICENSE "D:\Project\RelaxCode\build\license.txt"
+  !insertmacro MUI_PAGE_LICENSE "D:\Project\Absoloo\build\license.txt"
 !macroend
 
-# Custom RelaxCode installer — fully branded wizard on top of the
+# Custom Absoloo installer — fully branded wizard on top of the
 # electron-builder NSIS machinery. Replaces stock assistedInstaller pages
 # with our own nsDialogs UI (build/installer/ui.nsh) while reusing every
 # update-critical piece from the stock templates:
@@ -220,7 +220,7 @@ FunctionEnd
 
 RequestExecutionLevel user
 
-BrandingText "RelaxCode"
+BrandingText "Absoloo"
 XPStyle off
 
 # ---------------------------------------------------------------- init ------
@@ -410,7 +410,7 @@ Section "install" INSTALL_SECTION_ID
   !endif
 
   # for assisted installer run only if silent, because the wizard has the
-  # dedicated "Launch RelaxCode" button for interactive installs
+  # dedicated "Launch Absoloo" button for interactive installs
   ${if} ${isForceRun}
   ${andIf} ${Silent}
     HideWindow

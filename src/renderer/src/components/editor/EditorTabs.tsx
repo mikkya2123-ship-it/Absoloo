@@ -134,7 +134,7 @@ export function EditorTabs(): JSX.Element {
           </DropdownMenuItem>
           <DropdownMenuItem
             onSelect={() => {
-              if (menu) window.relaxcode.entries.reveal(menu.path)
+              if (menu) window.absoloo.entries.reveal(menu.path)
             }}
           >
             <ExternalLink />

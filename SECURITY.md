@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Security fixes are provided for the latest published RelaxCode release. Update to the newest version before reporting an issue that may already be fixed.
+Security fixes are provided for the latest published Absoloo release. Update to the newest version before reporting an issue that may already be fixed.
 
 ## Report a vulnerability privately
 
@@ -10,7 +10,7 @@ Do not open a public issue for a vulnerability. Use GitHub's **Report a vulnerab
 
 Include:
 
-- the affected RelaxCode version and Windows version;
+- the affected Absoloo version and Windows version;
 - the impact and a minimal reproduction;
 - relevant logs with API keys, paths and personal data removed;
 - any suggested mitigation, if known.

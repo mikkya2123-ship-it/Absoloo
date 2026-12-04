@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  Renders the RelaxCode installer art (BMP assets + PNG page previews) from
+  Renders the Absoloo installer art (BMP assets + PNG page previews) from
   a JSON spec produced by scripts/build-installer-assets.mjs, using GDI+.
 #>
 param(

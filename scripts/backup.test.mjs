@@ -18,7 +18,7 @@ function check(label, condition, extra) {
   }
 }
 
-const base = join(tmpdir(), `relaxcode-backup-test-${Date.now()}`)
+const base = join(tmpdir(), `absoloo-backup-test-${Date.now()}`)
 const userData = join(base, 'userData')
 const workspace = join(base, 'workspace')
 const scenes = join(workspace, 'scenes')

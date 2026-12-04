@@ -38,13 +38,13 @@ function trayIconPath(): string {
 function trayText(key: string): string {
   const ru = getSettings().ui.language === 'ru'
   const table: Record<string, [string, string]> = {
-    show: ['Открыть RelaxCode', 'Open RelaxCode'],
+    show: ['Открыть Absoloo', 'Open Absoloo'],
     newChat: ['Новая задача', 'New task'],
     settings: ['Настройки', 'Settings'],
     background: ['Продолжать работу при закрытии окна', 'Keep running when the window is closed'],
     quit: ['Выход', 'Quit'],
-    tooltip: ['RelaxCode — работает в фоне', 'RelaxCode — running in the background'],
-    hintTitle: ['RelaxCode работает в фоне', 'RelaxCode keeps running'],
+    tooltip: ['Absoloo — работает в фоне', 'Absoloo — running in the background'],
+    hintTitle: ['Absoloo работает в фоне', 'Absoloo keeps running'],
     hintText: [
       'Окно закрыто, но задачи и серверы продолжают работать. Открыть — иконка в трее.',
       'The window is closed, but tasks and servers keep running. Click the tray icon to reopen.'
@@ -317,7 +317,7 @@ function resolvePendingApprovals(): void {
 /**
  * A stray error in a background task must not silently close the IDE, and if
  * something does go wrong we want a trace on disk. Failures are appended to
- * `<userData>/relaxcode.log` and the app keeps running.
+ * `<userData>/absoloo.log` and the app keeps running.
  */
 function logFailure(kind: string, error: unknown): void {
   const detail =
@@ -340,7 +340,7 @@ try {
 }
 
 // Dev-only escape hatch used by the smoke harness; the old EASYCODE name still works.
-const debugPort = process.env.RELAXCODE_DEBUG_PORT ?? process.env.EASYCODE_DEBUG_PORT
+const debugPort = process.env.ABSOLOO_DEBUG_PORT ?? process.env.RELAXCODE_DEBUG_PORT ?? process.env.EASYCODE_DEBUG_PORT
 if (debugPort) {
   app.commandLine.appendSwitch('remote-debugging-port', debugPort)
 }
@@ -604,7 +604,7 @@ function registerIpc(): void {
     const win = BrowserWindow.fromWebContents(event.sender)
     const options = {
       title: t('dialog.exportSettings'),
-      defaultPath: join(app.getPath('documents'), 'relaxcode-settings.json'),
+      defaultPath: join(app.getPath('documents'), 'absoloo-settings.json'),
       filters: [{ name: 'JSON', extensions: ['json'] }]
     }
     const result = win

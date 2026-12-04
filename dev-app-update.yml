@@ -3,4 +3,4 @@
 # which electron-builder writes into `resources/app-update.yml`.
 provider: github
 owner: mikkya2123-ship-it
-repo: RelaxCode
+repo: Absoloo

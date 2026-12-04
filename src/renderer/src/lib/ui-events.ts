@@ -12,11 +12,11 @@ import { useI18nStore } from '@/lib/i18n'
 
 export function useUiBridge(): void {
   useEffect(() => {
-    const offNotify = window.relaxcode.ui.onNotify(({ title, body }) => {
+    const offNotify = window.absoloo.ui.onNotify(({ title, body }) => {
       toast(title, body)
     })
 
-    const offOpen = window.relaxcode.ui.onOpenFile(({ path, line }) => {
+    const offOpen = window.absoloo.ui.onOpenFile(({ path, line }) => {
       const name = path.split(/[\\/]/).pop() ?? path
       void useEditorStore.getState().openFile(path, name)
       if (typeof line === 'number' && line > 0) {
@@ -24,7 +24,7 @@ export function useUiBridge(): void {
       }
     })
 
-    const offSpeak = window.relaxcode.ui.onSpeak(({ text }) => {
+    const offSpeak = window.absoloo.ui.onSpeak(({ text }) => {
       try {
         const utterance = new SpeechSynthesisUtterance(text.slice(0, 2000))
         const locale = useI18nStore.getState().locale
@@ -36,13 +36,13 @@ export function useUiBridge(): void {
       }
     })
 
-    const offExport = window.relaxcode.ui.onExportChat(({ replyId, fileName }) => {
+    const offExport = window.absoloo.ui.onExportChat(({ replyId, fileName }) => {
       void exportActiveChat(fileName)
-        .then((path) => window.relaxcode.ui.reply(replyId, path))
-        .catch(() => window.relaxcode.ui.reply(replyId, null))
+        .then((path) => window.absoloo.ui.reply(replyId, path))
+        .catch(() => window.absoloo.ui.reply(replyId, null))
     })
 
-    const offPrompt = window.relaxcode.ui.onAgentPrompt(({ text }) => {
+    const offPrompt = window.absoloo.ui.onAgentPrompt(({ text }) => {
       void useChatStore.getState().send(text)
     })
 
@@ -68,6 +68,6 @@ async function exportActiveChat(fileName: string): Promise<string | null> {
     if (text.trim() === '') continue
     lines.push(message.role === 'user' ? '## 🧑 Пользователь' : '## 🤖 Модель', '', text, '')
   }
-  const result = await window.relaxcode.file.write(safeName, `${lines.join('\n')}\n`)
+  const result = await window.absoloo.file.write(safeName, `${lines.join('\n')}\n`)
   return result.ok ? safeName : null
 }

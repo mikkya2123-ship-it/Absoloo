@@ -1,4 +1,4 @@
-# Выпуск RelaxCode
+# Выпуск Absoloo
 
 1. Обновите версию в `package.json` и синхронизируйте lock-файл.
 2. Выполните `npm run typecheck` и `npm test`.

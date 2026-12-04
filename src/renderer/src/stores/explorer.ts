@@ -188,7 +188,7 @@ export const useExplorerStore = create<ExplorerState>((set, get) => ({
     if (!force && get().childrenByDir[path]) return
     set((s) => ({ loading: { ...s.loading, [path]: true } }))
     try {
-      const entries = await window.relaxcode.workspace.readDir(path)
+      const entries = await window.absoloo.workspace.readDir(path)
       set((s) => {
         // A file removed outside the IDE must not keep a phantom selection that
         // later becomes the parent of a "new file" row nobody can see.
@@ -334,14 +334,14 @@ export const useExplorerStore = create<ExplorerState>((set, get) => ({
         set({ inline: null, inlineError: null })
         return true
       }
-      result = await window.relaxcode.entries.rename(inline.targetPath, name)
+      result = await window.absoloo.entries.rename(inline.targetPath, name)
     } else {
       const parsed = createPathSegments(name)
       if (!parsed.ok) {
         set({ inlineError: issueText(parsed.issue) })
         return false
       }
-      result = await window.relaxcode.entries.create(inline.entryKind, inline.parentPath, name)
+      result = await window.absoloo.entries.create(inline.entryKind, inline.parentPath, name)
     }
 
     if (!result.ok) {
@@ -381,7 +381,7 @@ export const useExplorerStore = create<ExplorerState>((set, get) => ({
     const entry = get().pendingDelete
     if (!entry) return
 
-    const result = await window.relaxcode.entries.remove(entry.path)
+    const result = await window.absoloo.entries.remove(entry.path)
     if (!result.ok) {
       // The dialog stays open with the reason instead of a popup: the user is
       // already looking at the action that failed.
@@ -422,7 +422,7 @@ export const useExplorerStore = create<ExplorerState>((set, get) => ({
     let okCount = 0
     const failures: string[] = []
     for (const path of paths) {
-      const result = await window.relaxcode.entries.remove(path)
+      const result = await window.absoloo.entries.remove(path)
       if (result.ok) okCount += 1
       else failures.push(`${path}: ${failureText(result)}`)
     }
@@ -440,7 +440,7 @@ export const useExplorerStore = create<ExplorerState>((set, get) => ({
   },
 
   duplicateEntry: async (entry) => {
-    const result = await window.relaxcode.entries.duplicate(entry.path)
+    const result = await window.absoloo.entries.duplicate(entry.path)
     if (!result.ok) return
     await get().loadDir(parentDirOf(entry.path), true)
     expandTo(result.path)
@@ -458,7 +458,7 @@ export const useExplorerStore = create<ExplorerState>((set, get) => ({
     }
     if (isSamePath(parentDirOf(path), targetDir)) return
 
-    const result = await window.relaxcode.entries.move(path, targetDir)
+    const result = await window.absoloo.entries.move(path, targetDir)
     if (!result.ok) return
 
     set((s) => {

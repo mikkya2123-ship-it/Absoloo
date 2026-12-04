@@ -177,35 +177,35 @@ export default function App(): JSX.Element {
   }, [settings])
 
   useEffect(() => {
-    return window.relaxcode.workspace.onChanged((dirs) => {
+    return window.absoloo.workspace.onChanged((dirs) => {
       useExplorerStore.getState().handleExternalChange(dirs)
     })
   }, [])
 
   // Screen frames arrive on the MCP channel, whatever panel is visible.
   useEffect(() => {
-    return window.relaxcode.mcp.onEvent((event) => {
+    return window.absoloo.mcp.onEvent((event) => {
       if (event.type === 'frame') useScreenStore.getState().addFrame(event)
     })
   }, [])
 
   // Team task-queue events flow whatever panel is visible.
   useEffect(() => {
-    return window.relaxcode.team.onEvent((event) => {
+    return window.absoloo.team.onEvent((event) => {
       useTeamStore.getState().applyEvent(event as never)
     })
   }, [])
 
   // Arena tournament events flow whatever panel is visible.
   useEffect(() => {
-    return window.relaxcode.arena.onEvent((event) => {
+    return window.absoloo.arena.onEvent((event) => {
       useArenaStore.getState().applyEvent(event as never)
     })
   }, [])
 
   // Tray menu items act inside the app: a new task or the settings screen.
   useEffect(() => {
-    return window.relaxcode.tray.onCommand((command) => {
+    return window.absoloo.tray.onCommand((command) => {
       if (command === 'new-chat') useChatStore.getState().newChat()
       if (command === 'open-settings') useUiStore.getState().openSettings()
     })
@@ -220,7 +220,7 @@ export default function App(): JSX.Element {
     void useChatStore.getState().loadProcesses()
     // Terminal output streams on its own channel, whatever panel is visible.
     const offTerm = useTerminalStore.getState().subscribe()
-    const offChat = window.relaxcode.chat.onEvent((event) => {
+    const offChat = window.absoloo.chat.onEvent((event) => {
       useChatStore.getState().handleEvent(event)
     })
     return () => {

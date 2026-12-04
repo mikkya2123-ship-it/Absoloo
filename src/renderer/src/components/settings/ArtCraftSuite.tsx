@@ -42,7 +42,7 @@ const DISCORD_URL = 'https://discord.gg/artcraft'
 const SUITE_URL = 'https://getartcraft.com/apps'
 const PARTNER_ISSUE_URL =
   'https://github.com/storytold/craft-launcher/issues/new?title=' +
-  encodeURIComponent('RelaxCode × ArtCraft: official MCP integration proposal') +
+  encodeURIComponent('Absoloo × ArtCraft: official MCP integration proposal') +
   '&body=' +
   encodeURIComponent(ARTCRAFT_PARTNER_LETTER)
 
@@ -74,7 +74,7 @@ export function ArtCraftSuitePanel({
   useEffect(() => {
     let alive = true
     setDetected(null)
-    void window.relaxcode.mcp.detect('artcraft').then(
+    void window.absoloo.mcp.detect('artcraft').then(
       (list) => {
         if (alive) setDetected(list)
       },
@@ -91,7 +91,7 @@ export function ArtCraftSuitePanel({
 
   useEffect(
     () =>
-      window.relaxcode.mcp.onEvent((event) => {
+      window.absoloo.mcp.onEvent((event) => {
         if (event.type === 'setup') {
           setLines((current) => [
             ...current.slice(-60),
@@ -145,7 +145,7 @@ export function ArtCraftSuitePanel({
     try {
       for (const target of targets) {
         if (!isArtCraftAppId(target.app)) continue
-        const result = await window.relaxcode.mcp.setup(
+        const result = await window.absoloo.mcp.setup(
           target.app,
           target.cliPath ?? undefined,
           workspace,
@@ -174,7 +174,7 @@ export function ArtCraftSuitePanel({
     setNotice(null)
     setError(null)
     try {
-      const result = await window.relaxcode.mcp.setup(app, found.cliPath, workspace, mode)
+      const result = await window.absoloo.mcp.setup(app, found.cliPath, workspace, mode)
       if (!result.ok) {
         setError(errorFor(result.error))
         setScan((value) => value + 1)
@@ -184,7 +184,7 @@ export function ArtCraftSuitePanel({
       // Setup only registers the server. Start it here so one click on
       // "Connect live" really produces a working connector instead of a card
       // that silently waits for a second click.
-      const started = await window.relaxcode.mcp.connect(app)
+      const started = await window.absoloo.mcp.connect(app)
       if (started.ok) {
         setNotice(
           mode === 'live'
@@ -217,14 +217,14 @@ export function ArtCraftSuitePanel({
 
   const chooseFolder = async (): Promise<void> => {
     setError(null)
-    const result = await window.relaxcode.workspace.openFolder()
+    const result = await window.absoloo.workspace.openFolder()
     if (!result) return
     setNotice(t('settings.mcp.artcraft.folderOpened', { path: result.path }))
   }
 
   const openLauncher = async (): Promise<void> => {
     if (!launcher) return
-    const result = await window.relaxcode.mcp.launch('artcraft-launcher', launcher.exePath)
+    const result = await window.absoloo.mcp.launch('artcraft-launcher', launcher.exePath)
     if (!result.ok) toast(t('settings.mcp.launchFailed'), result.error ?? '', 'error')
   }
 
@@ -241,7 +241,7 @@ export function ArtCraftSuitePanel({
       return
     }
     setError(null)
-    const result = await window.relaxcode.mcp.launch(app.id, found.guiPath)
+    const result = await window.absoloo.mcp.launch(app.id, found.guiPath)
     if (!result.ok) setError(result.error ?? t('settings.mcp.launchFailed'))
   }
 

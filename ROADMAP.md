@@ -1,4 +1,4 @@
-# RelaxCode Roadmap
+# Absoloo Roadmap
 
 This roadmap describes direction rather than guaranteed dates. Priorities may change after user feedback and technical discovery.
 
@@ -22,4 +22,4 @@ This roadmap describes direction rather than guaranteed dates. Priorities may ch
 - Add a documented extension surface for community integrations.
 - Improve reproducible builds and release provenance.
 
-Have a strong use case? Start a [GitHub Discussion](https://github.com/mikkya2123-ship-it/RelaxCode/discussions) and explain the workflow you want to improve.
+Have a strong use case? Start a [GitHub Discussion](https://github.com/mikkya2123-ship-it/Absoloo/discussions) and explain the workflow you want to improve.

@@ -234,10 +234,10 @@ export function McpServersControl(): JSX.Element {
 
   useEffect(() => {
     let alive = true
-    void window.relaxcode.mcp.list().then((list) => {
+    void window.absoloo.mcp.list().then((list) => {
       if (alive) setStates(list)
     })
-    const off = window.relaxcode.mcp.onEvent((event) => {
+    const off = window.absoloo.mcp.onEvent((event) => {
       if (event.type === 'state') setStates(event.states)
     })
     return () => {
@@ -247,7 +247,7 @@ export function McpServersControl(): JSX.Element {
   }, [])
 
   const connect = async (name: string): Promise<void> => {
-    const result = await window.relaxcode.mcp.connect(name)
+    const result = await window.absoloo.mcp.connect(name)
     if (!result.ok && result.error && result.error !== 'superseded') {
       toast(t('settings.mcp.startFailed', { error: result.error }), '', 'error')
     }
@@ -258,13 +258,13 @@ export function McpServersControl(): JSX.Element {
   }
 
   const exportFile = async (): Promise<void> => {
-    const result = await window.relaxcode.mcp.exportFile()
+    const result = await window.absoloo.mcp.exportFile()
     if (result.ok && result.path) toast(t('settings.mcp.exported', { path: result.path }), result.path)
     else if (!result.canceled) toast(t('settings.saveFailed'), result.error ?? '', 'error')
   }
 
   const runImport = async (): Promise<void> => {
-    const result = await window.relaxcode.mcp.import(importDraft)
+    const result = await window.absoloo.mcp.import(importDraft)
     if (result.ok) {
       toast(t('settings.mcp.imported', { count: result.added }))
       setImportOpen(false)
@@ -393,7 +393,7 @@ export function McpServersControl(): JSX.Element {
             setPresetDraft(null)
           }}
           onSave={async (config) => {
-            const result = await window.relaxcode.mcp.save(config)
+            const result = await window.absoloo.mcp.save(config)
             if (result.ok) {
               setStates(result.states)
               setEditing(null)
@@ -445,7 +445,7 @@ function AppConnectorsWizard({ states }: { states: McpServerState[] }): JSX.Elem
 
   useEffect(() => {
     if (!open || tab === 'artcraft' || apps !== null) return
-    void window.relaxcode.mcp.detect(app).then(
+    void window.absoloo.mcp.detect(app).then(
       (list) => {
         setAppsByApp((prev) => ({ ...prev, [app]: list }))
       },
@@ -460,7 +460,7 @@ function AppConnectorsWizard({ states }: { states: McpServerState[] }): JSX.Elem
 
   useEffect(
     () =>
-      window.relaxcode.mcp.onEvent((event) => {
+      window.absoloo.mcp.onEvent((event) => {
         if (event.type === 'setup') {
           setLines((current) => [...current.slice(-80), event.level === 'error' ? `✕ ${event.line}` : event.line])
         }
@@ -473,7 +473,7 @@ function AppConnectorsWizard({ states }: { states: McpServerState[] }): JSX.Elem
     setDoneByApp((prev) => ({ ...prev, [app]: false }))
     setSetupError(null)
     try {
-      const result = await window.relaxcode.mcp.setup(app, app === 'godot' ? godotPath || undefined : undefined)
+      const result = await window.absoloo.mcp.setup(app, app === 'godot' ? godotPath || undefined : undefined)
       // Setup errors are human sentences from the connector, not i18n keys —
       // and toasts are off, so the failure renders right here.
       if (result.ok) setDoneByApp((prev) => ({ ...prev, [app]: true }))
@@ -486,7 +486,7 @@ function AppConnectorsWizard({ states }: { states: McpServerState[] }): JSX.Elem
   }
 
   const launch = async (exePath: string): Promise<void> => {
-    const result = await window.relaxcode.mcp.launch(app, exePath)
+    const result = await window.absoloo.mcp.launch(app, exePath)
     if (!result.ok) toast(t('settings.mcp.launchFailed'), result.error ?? '', 'error')
   }
 
@@ -663,14 +663,14 @@ function McpServerCard({ state, onConnect, onEdit, onRemove }: McpServerCardProp
   // per-server markdown file that the agent reads on the next message.
   useEffect(() => {
     if (!expanded || playbook !== null) return
-    void window.relaxcode.mcp.playbookGet(config.name).then((text) => {
+    void window.absoloo.mcp.playbookGet(config.name).then((text) => {
       setPlaybook(text)
       setPlaybookDraft(text)
     })
   }, [expanded, playbook, config.name])
 
   const trustAndConnect = async (): Promise<void> => {
-    await window.relaxcode.mcp.trust(config.name)
+    await window.absoloo.mcp.trust(config.name)
     onConnect()
   }
 
@@ -678,11 +678,11 @@ function McpServerCard({ state, onConnect, onEdit, onRemove }: McpServerCardProp
     const disabledTools = enabled
       ? config.disabledTools.filter((item) => item !== tool)
       : [...config.disabledTools, tool]
-    void window.relaxcode.mcp.save({ ...config, disabledTools })
+    void window.absoloo.mcp.save({ ...config, disabledTools })
   }
 
   const setToolRisk = (tool: string, risk: string): void => {
-    void window.relaxcode.mcp.save({ ...config, toolRisk: { ...config.toolRisk, [tool]: risk } })
+    void window.absoloo.mcp.save({ ...config, toolRisk: { ...config.toolRisk, [tool]: risk } })
   }
 
   const busy = state.status === 'starting'
@@ -718,7 +718,7 @@ function McpServerCard({ state, onConnect, onEdit, onRemove }: McpServerCardProp
               variant="muted"
               size="sm"
               className="h-7 gap-1.5 px-2 text-xs"
-              onClick={() => void window.relaxcode.mcp.disconnect(config.name)}
+              onClick={() => void window.absoloo.mcp.disconnect(config.name)}
             >
               <Plug className="size-3.5" />
               {t('settings.mcp.disconnect')}
@@ -747,7 +747,7 @@ function McpServerCard({ state, onConnect, onEdit, onRemove }: McpServerCardProp
                 size="sm"
                 className="h-7 px-2 text-xs"
                 onClick={() => {
-                  void window.relaxcode.mcp.remove(config.name)
+                  void window.absoloo.mcp.remove(config.name)
                   onRemove()
                 }}
               >
@@ -884,7 +884,7 @@ function McpServerCard({ state, onConnect, onEdit, onRemove }: McpServerCardProp
                   disabled={playbookDraft === null || playbookDraft === playbook}
                   onClick={() => {
                     if (playbookDraft === null) return
-                    void window.relaxcode.mcp.playbookSet(config.name, playbookDraft).then((ok) => {
+                    void window.absoloo.mcp.playbookSet(config.name, playbookDraft).then((ok) => {
                       if (ok) {
                         setPlaybook(playbookDraft)
                         toast(t('settings.mcp.playbook.saved'))

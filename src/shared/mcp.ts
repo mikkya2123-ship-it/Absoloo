@@ -244,7 +244,7 @@ export interface McpResultImage {
 
 /**
  * MCP tool results arrive as `{ content: [{type:'text',text}, …], isError? }`.
- * Flatten that to the plain string a RelaxCode tool result carries; image
+ * Flatten that to the plain string a Absoloo tool result carries; image
  * parts (base64) come back separately so the chat can render them as cards.
  */
 export function mcpResultToText(

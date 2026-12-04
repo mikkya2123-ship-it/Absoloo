@@ -1929,7 +1929,7 @@ function levenshtein(a: string, b: string): number {
   return previous[cols - 1]
 }
 
-/** Map a model-supplied tool name to a canonical RelaxCode tool, or null. */
+/** Map a model-supplied tool name to a canonical Absoloo tool, or null. */
 export function resolveToolName(raw: string): string | null {
   if (typeof raw !== 'string') return null
   const key = normalizeToolKey(raw)

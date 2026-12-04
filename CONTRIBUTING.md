@@ -1,6 +1,6 @@
-# Contributing to RelaxCode
+# Contributing to Absoloo
 
-Thanks for helping improve RelaxCode. Small, focused pull requests are the easiest to review.
+Thanks for helping improve Absoloo. Small, focused pull requests are the easiest to review.
 
 ## Before you start
 
@@ -10,11 +10,11 @@ Thanks for helping improve RelaxCode. Small, focused pull requests are the easie
 
 ## Local setup
 
-RelaxCode currently targets Windows. Install Node.js 24 and npm, then run:
+Absoloo currently targets Windows. Install Node.js 24 and npm, then run:
 
 ```powershell
-git clone https://github.com/mikkya2123-ship-it/RelaxCode.git
-cd RelaxCode
+git clone https://github.com/mikkya2123-ship-it/Absoloo.git
+cd Absoloo
 npm ci
 npm run dev
 ```

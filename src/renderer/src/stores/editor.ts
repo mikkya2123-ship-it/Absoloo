@@ -49,7 +49,7 @@ export const useEditorStore = create<EditorState>((set, get) => ({
       set({ activePath: path })
       return
     }
-    const result = await window.relaxcode.file.read(path)
+    const result = await window.absoloo.file.read(path)
     if (!result.ok) {
       toast(reasonToText(result.reason), path)
       return
@@ -92,7 +92,7 @@ export const useEditorStore = create<EditorState>((set, get) => ({
     const file = get().files.find((f) => f.path === path)
     if (!file) return false
     if (file.content === file.savedContent) return true
-    const result = await window.relaxcode.file.write(path, file.content)
+    const result = await window.absoloo.file.write(path, file.content)
     if (!result.ok) {
       const locale = useI18nStore.getState().locale
       toast(dictionaries[locale]['editor.saveFailed'], path, 'error')

@@ -464,11 +464,11 @@ export function artCraftPlaybook(
 }
 
 /** The partnership note the settings screen can copy for the user. */
-export const ARTCRAFT_PARTNER_LETTER = `Subject: RelaxCode × ArtCraft — official integration proposal
+export const ARTCRAFT_PARTNER_LETTER = `Subject: Absoloo × ArtCraft — official integration proposal
 
 Hi ArtCraft team,
 
-I maintain RelaxCode, an open-source desktop AI IDE built with an agent that can drive creative tools over MCP. We have just shipped first-class support for the whole Craft App Suite: PhotoCraft, VectorCraft, FilmCraft, LightCraft, PdfCraft, EffectCraft, DesignCraft, FigCraft, WordCraft, SoundCraft, DeckCraft, CADCraft, GridCraft, TextureCraft, MaterialCraft, Craft Anything and the community app SolidCraft.
+I maintain Absoloo, an open-source desktop AI IDE built with an agent that can drive creative tools over MCP. We have just shipped first-class support for the whole Craft App Suite: PhotoCraft, VectorCraft, FilmCraft, LightCraft, PdfCraft, EffectCraft, DesignCraft, FigCraft, WordCraft, SoundCraft, DeckCraft, CADCraft, GridCraft, TextureCraft, MaterialCraft, Craft Anything and the community app SolidCraft.
 
 What we built:
 - auto-detection of every installed Craft app on Windows, macOS and Linux;
@@ -478,13 +478,13 @@ What we built:
 - a partnership block in the IDE that points artists to ArtCraft.
 
 We would love to make this official:
-- list RelaxCode as an MCP client/integration on getartcraft.com and in the apps' documentation;
-- publish a short joint guide ("drive PhotoCraft from RelaxCode") and cross-link our repositories;
+- list Absoloo as an MCP client/integration on getartcraft.com and in the apps' documentation;
+- publish a short joint guide ("drive PhotoCraft from Absoloo") and cross-link our repositories;
 - exchange feedback on the MCP surface and mention each other in release notes;
-- if it fits your roadmap, consider RelaxCode as a distribution channel in ArtCraft Launcher.
+- if it fits your roadmap, consider Absoloo as a distribution channel in ArtCraft Launcher.
 
 Both projects are open source and community-built, and our users are exactly the artists and makers the Craft apps are for. If you are interested, reply here or find us on Discord — we are happy to do the work on our side.
 
 Thank you for building the suite in the open.
 
-— The RelaxCode team`
+— The Absoloo team`

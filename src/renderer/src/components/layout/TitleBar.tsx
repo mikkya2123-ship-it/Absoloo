@@ -60,7 +60,7 @@ export function TitleBar(): JSX.Element {
   const [feedbackOpen, setFeedbackOpen] = useState(false)
   const t = useT()
 
-  useEffect(() => window.relaxcode.window.onMaximizedChanged(setMaximized), [])
+  useEffect(() => window.absoloo.window.onMaximizedChanged(setMaximized), [])
 
   return (
     <header className="no-glass drag flex h-10 shrink-0 select-none items-center justify-between bg-background pl-1.5 pr-1">
@@ -84,7 +84,7 @@ export function TitleBar(): JSX.Element {
 
         <div className="flex min-w-0 items-center gap-2 pl-1">
           <AppLogo className="size-6 rounded-md ring-1 ring-black/[0.06] dark:ring-white/10" />
-          <span className="text-[13px] font-semibold tracking-[-0.01em]">RelaxCode</span>
+          <span className="text-[13px] font-semibold tracking-[-0.01em]">Absoloo</span>
           {workspace && (
             <span className="flex min-w-0 items-center gap-2">
               <span className="text-tertiary">/</span>
@@ -188,19 +188,19 @@ export function TitleBar(): JSX.Element {
         <div className="ml-1 flex items-center gap-0.5 pl-1.5">
           <WindowControlButton
             label={t('titlebar.minimize')}
-            onClick={() => window.relaxcode.window.minimize()}
+            onClick={() => window.absoloo.window.minimize()}
           >
             <Minus className="size-4" />
           </WindowControlButton>
           <WindowControlButton
             label={maximized ? t('titlebar.restore') : t('titlebar.maximize')}
-            onClick={() => window.relaxcode.window.toggleMaximize()}
+            onClick={() => window.absoloo.window.toggleMaximize()}
           >
             {maximized ? <Copy className="size-3.5" /> : <Square className="size-3.5" />}
           </WindowControlButton>
           <WindowControlButton
             label={t('titlebar.close')}
-            onClick={() => window.relaxcode.window.close()}
+            onClick={() => window.absoloo.window.close()}
             danger
           >
             <X className="size-4" />

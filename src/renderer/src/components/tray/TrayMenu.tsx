@@ -19,14 +19,14 @@ export function TrayMenu(): JSX.Element {
   }, [])
 
   useEffect(() => {
-    return window.relaxcode.tray.onState((state) => {
+    return window.absoloo.tray.onState((state) => {
       setCloseToTray(state.closeToTray)
       if (state.language === 'system') setRu(navigator.language.toLowerCase().startsWith('ru'))
       else setRu(state.language === 'ru')
     })
   }, [])
 
-  const act = (action: string): void => window.relaxcode.tray.action(action)
+  const act = (action: string): void => window.absoloo.tray.action(action)
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent): void => {
@@ -38,14 +38,14 @@ export function TrayMenu(): JSX.Element {
 
   const labels = ru
     ? {
-        open: ['Открыть RelaxCode', 'Вернуться к работе'],
+        open: ['Открыть Absoloo', 'Вернуться к работе'],
         newChat: ['Новая задача', 'Начать чат с нуля'],
         settings: ['Настройки', 'Подключения, агент, редактор'],
         background: ['Работать при закрытии', 'Задачи живут в трее'],
         quit: ['Выход', 'Остановить всё и закрыть']
       }
     : {
-        open: ['Open RelaxCode', 'Back to work'],
+        open: ['Open Absoloo', 'Back to work'],
         newChat: ['New task', 'Start a fresh chat'],
         settings: ['Settings', 'Connections, agent, editor'],
         background: ['Keep running when closed', 'Tasks live in the tray'],

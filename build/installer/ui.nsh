@@ -1,4 +1,4 @@
-# Custom wizard UI for the RelaxCode installer — dark theme, Manrope,
+# Custom wizard UI for the Absoloo installer — dark theme, Manrope,
 # pixel-exact page art baked into BMPs (scripts/build-installer-assets.mjs,
 # geometry in theme.nsh).
 #

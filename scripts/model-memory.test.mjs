@@ -101,7 +101,7 @@ check(
 )
 
 // 7. The file store round-trips, per connection.
-const dir = mkdtempSync(join(tmpdir(), 'relaxcode-memory-'))
+const dir = mkdtempSync(join(tmpdir(), 'absoloo-memory-'))
 try {
   same('nothing is known about a new connection', rememberedLoops('https://a/v1', 'm', dir), 0)
   same('the first loop is counted', rememberLoop('https://a/v1', 'm', 'low', dir), 1)
@@ -147,7 +147,7 @@ try {
 
   // 8. Weak-tool-caller memory: assistive layers (Blender recipes) switch on
   // only after the connection has proven itself clumsy, and age out again.
-  const weakDir = mkdtempSync(join(tmpdir(), 'relaxcode-weak-'))
+  const weakDir = mkdtempSync(join(tmpdir(), 'absoloo-weak-'))
   try {
     same('a fresh connection is not weak', isWeakModel('https://w/v1', 'm', weakDir), false)
     same('nothing is remembered', rememberedWeakness('https://w/v1', 'm', weakDir), 0)

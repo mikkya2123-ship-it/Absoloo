@@ -399,7 +399,7 @@ export const DEFAULT_SETTINGS: SettingsValues = {
     contextActiveFile: true,
     contextOpenFiles: true,
     rulesEnabled: true,
-    rulesFiles: ['AGENTS.md', 'CLAUDE.md', '.relaxcode/rules.md'],
+    rulesFiles: ['AGENTS.md', 'CLAUDE.md', '.absoloo/rules.md', '.relaxcode/rules.md'],
     responseLanguage: 'auto',
     systemPromptExtra: '',
     guidanceChat: '',

@@ -90,7 +90,7 @@ function fixture() {
   ]
 }
 
-const SYSTEM = 'You are RelaxCode.'
+const SYSTEM = 'You are Absoloo.'
 
 /* ---------------------------------- off ----------------------------------- */
 

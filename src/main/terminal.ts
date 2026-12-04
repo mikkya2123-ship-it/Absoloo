@@ -261,7 +261,7 @@ interface WtSession extends WtPaths {
 }
 
 async function prepareWt(command: string, cwd: string): Promise<WtPaths> {
-  const dir = await fs.mkdtemp(join(tmpdir(), 'relaxcode-wt-'))
+  const dir = await fs.mkdtemp(join(tmpdir(), 'absoloo-wt-'))
   const paths: WtPaths = {
     dir,
     script: join(dir, 'run.ps1'),
@@ -307,7 +307,7 @@ async function startWtSession(command: string, cwd: string): Promise<WtSession> 
     .replace(/\s+/g, ' ')
     .trim()
     .slice(0, 48)
-  const title = snippet.length > 0 ? `RelaxCode: ${snippet}` : 'RelaxCode'
+  const title = snippet.length > 0 ? `Absoloo: ${snippet}` : 'Absoloo'
   try {
     const launcher = spawn(
       executable,

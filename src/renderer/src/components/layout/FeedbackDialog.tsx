@@ -28,7 +28,7 @@ import { cn } from '@/lib/utils'
  * deliberately never shown in the interface.
  */
 
-const ENDPOINT = 'https://formsubmit.co/ajax/relaxcodesupp@mail.ru'
+const ENDPOINT = 'https://formsubmit.co/ajax/absoloosupp@mail.ru'
 
 const TYPES: Array<{ id: string; label: TKey; icon: JSX.Element }> = [
   { id: 'review', label: 'feedback.type.review', icon: <Smile className="size-3.5" /> },
@@ -72,7 +72,7 @@ export function FeedbackDialog({
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
-          _subject: `RelaxCode — ${t(`feedback.type.${type}` as TKey)}`,
+          _subject: `Absoloo — ${t(`feedback.type.${type}` as TKey)}`,
           _template: 'box',
           _captcha: 'false',
           Тип: t(`feedback.type.${type}` as TKey),

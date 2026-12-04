@@ -1,6 +1,6 @@
 # Code of Conduct
 
-RelaxCode is built in public. Be respectful, specific and patient in issues, discussions, reviews and pull requests.
+Absoloo is built in public. Be respectful, specific and patient in issues, discussions, reviews and pull requests.
 
 ## Expected behavior
 

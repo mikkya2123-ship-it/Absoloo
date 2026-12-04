@@ -1,6 +1,6 @@
 # Changelog
 
-Notable changes to RelaxCode are documented here. Release downloads and update metadata are available on the [Releases page](https://github.com/mikkya2123-ship-it/RelaxCode/releases).
+Notable changes to Absoloo are documented here. Release downloads and update metadata are available on the [Releases page](https://github.com/mikkya2123-ship-it/Absoloo/releases).
 
 ## [0.3.0] — 2026-11-13
 
@@ -19,6 +19,6 @@ Notable changes to RelaxCode are documented here. Release downloads and update m
 
 - First public Windows release with Monaco editor, project explorer, terminal and AI chat.
 
-[0.3.0]: https://github.com/mikkya2123-ship-it/RelaxCode/releases/tag/v0.3.0
-[0.2.0]: https://github.com/mikkya2123-ship-it/RelaxCode/releases/tag/v0.2.0
-[0.1.0]: https://github.com/mikkya2123-ship-it/RelaxCode/releases/tag/v0.1.0
+[0.3.0]: https://github.com/mikkya2123-ship-it/Absoloo/releases/tag/v0.3.0
+[0.2.0]: https://github.com/mikkya2123-ship-it/Absoloo/releases/tag/v0.2.0
+[0.1.0]: https://github.com/mikkya2123-ship-it/Absoloo/releases/tag/v0.1.0

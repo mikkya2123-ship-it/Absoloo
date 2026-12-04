@@ -1,4 +1,4 @@
-﻿RELAXCODE
+﻿ABSOLOO
 Условия использования
 
 Приложение распространяется по лицензии MIT.
@@ -14,7 +14,7 @@
 
 MIT License
 
-Copyright (c) 2026 RelaxCode
+Copyright (c) 2026 Absoloo
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

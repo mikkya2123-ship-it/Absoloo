@@ -3,7 +3,7 @@
  * commands through cmd, PowerShell, sh and Windows Terminal.
  *
  * Run with: npm run test:terminal
- * Windows Terminal opens a real tab only when RELAXCODE_WT_TEST=1 is set; the
+ * Windows Terminal opens a real tab only when ABSOLOO_WT_TEST=1 is set; the
  * rest of the file never needs a visible window.
  */
 import { existsSync } from 'node:fs'
@@ -311,7 +311,7 @@ if (process.platform === 'win32') {
     check('wt lookup finds the packaged executable', wt.toLowerCase().includes('windowsterminal'), wt)
   }
 
-  if (wt && process.env.RELAXCODE_WT_TEST === '1') {
+  if (wt && process.env.ABSOLOO_WT_TEST === '1') {
     const controller = new AbortController()
     const ok = await runInWindowsTerminal('Write-Output "wt-ok"', process.cwd(), 30000, controller.signal)
     check('wt launches a tab', ok.launched, ok)

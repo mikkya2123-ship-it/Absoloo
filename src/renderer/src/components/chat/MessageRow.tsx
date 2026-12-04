@@ -73,7 +73,7 @@ function MessageRowBase({
             className={cn(smallButton, 'text-[10px]')}
             onClick={() => {
               if (!window.confirm(t('chat.timeTravel.confirm'))) return
-              void window.relaxcode.snapshots.restore(message.snapshot as string).then((result) => {
+              void window.absoloo.snapshots.restore(message.snapshot as string).then((result) => {
                 toast(
                   result.ok
                     ? t('chat.timeTravel.done', { n: result.files })

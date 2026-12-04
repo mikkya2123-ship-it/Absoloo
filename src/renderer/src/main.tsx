@@ -22,7 +22,7 @@ if (window.location.hash === '#tray-menu') {
   )
 } else {
   if (import.meta.env.DEV) {
-    ;(window as unknown as Record<string, unknown>).__relaxcode = {
+    ;(window as unknown as Record<string, unknown>).__absoloo = {
       ui: useUiStore,
       editor: useEditorStore,
       explorer: useExplorerStore,

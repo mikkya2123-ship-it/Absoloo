@@ -283,7 +283,7 @@ function ProviderCard({
     setChecking(true)
     setCheckError(null)
     try {
-      const result = await window.relaxcode.models.list({
+      const result = await window.absoloo.models.list({
         providerId: provider.id,
         baseUrl: normalized.value
       })

@@ -40,8 +40,8 @@
   "texts": {
     "welcome": {
       "titleLines": {
-        "ru": ["Добро пожаловать", "в RelaxCode"],
-        "en": ["Welcome to", "RelaxCode"]
+        "ru": ["Добро пожаловать", "в Absoloo"],
+        "en": ["Welcome to", "Absoloo"]
       },
       "subLines": {
         "ru": ["Настольная IDE с ИИ-агентом: файлы и команды,", "интернет, схемы и 3D — в одном окне."],
@@ -73,25 +73,25 @@
       "pathLabel": { "ru": "Папка:", "en": "Folder:" }
     },
     "install": {
-      "title": { "ru": "Устанавливаем RelaxCode…", "en": "Installing RelaxCode…" }
+      "title": { "ru": "Устанавливаем Absoloo…", "en": "Installing Absoloo…" }
     },
     "finish": {
       "title": { "ru": "Готово!", "en": "All done!" },
       "sub": {
-        "ru": "RelaxCode установлен. Приятной работы!",
-        "en": "RelaxCode has been installed. Enjoy!"
+        "ru": "Absoloo установлен. Приятной работы!",
+        "en": "Absoloo has been installed. Enjoy!"
       }
     },
     "unconfirm": {
-      "title": { "ru": "Удалить RelaxCode?", "en": "Uninstall RelaxCode?" },
+      "title": { "ru": "Удалить Absoloo?", "en": "Uninstall Absoloo?" },
       "subLines": {
         "ru": ["Приложение и его компоненты будут удалены", "с этого компьютера."],
         "en": ["The application and its components", "will be removed from this computer."]
       }
     },
     "unfinish": {
-      "title": { "ru": "RelaxCode удалён", "en": "RelaxCode was removed" },
-      "sub": { "ru": "Спасибо, что пользовались RelaxCode.", "en": "Thanks for using RelaxCode." }
+      "title": { "ru": "Absoloo удалён", "en": "Absoloo was removed" },
+      "sub": { "ru": "Спасибо, что пользовались Absoloo.", "en": "Thanks for using Absoloo." }
     },
     "buttons": {
       "next": { "ru": "Далее", "en": "Next" },
@@ -100,7 +100,7 @@
       "install": { "ru": "Установить", "en": "Install" },
       "finish": { "ru": "Готово", "en": "Done" },
       "uninstall": { "ru": "Удалить", "en": "Uninstall" },
-      "launch": { "ru": "Запустить RelaxCode", "en": "Launch RelaxCode" },
+      "launch": { "ru": "Запустить Absoloo", "en": "Launch Absoloo" },
       "browse": { "ru": "Обзор", "en": "Browse" }
     }
   }

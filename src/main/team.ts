@@ -360,8 +360,9 @@ export async function teamPull(): Promise<{ ok: boolean; error?: string }> {
   const fetch = await git(['fetch', 'origin'], workspaceRoot)
   if (!fetch.ok) return { ok: false, error: 'fetch failed: ' + fetch.output.slice(-300) }
 
-  // The shared team file travels through the repo at .relaxcode/team.json.
-  const show = await git(['show', `origin/${st.baseBranch}:.relaxcode/team.json`], workspaceRoot)
+  // The shared team file travels through the repo at .absoloo/team.json.
+  let show = await git(['show', `origin/${st.baseBranch}:.absoloo/team.json`], workspaceRoot)
+  if (!show.ok) show = await git(['show', `origin/${st.baseBranch}:.relaxcode/team.json`], workspaceRoot)
   if (show.ok && show.output.trim().startsWith('{')) {
     try {
       writeFileSync(TEAM_FILE(), show.output, 'utf8')
@@ -394,10 +395,10 @@ export async function teamPushRoster(): Promise<{ ok: boolean; error?: string }>
     const checkout = await git(['checkout', base], workspaceRoot)
     if (!checkout.ok) return { ok: false, error: 'checkout failed: ' + checkout.output }
   }
-  const dir = join(workspaceRoot, '.relaxcode')
+  const dir = join(workspaceRoot, '.absoloo')
   mkdirSync(dir, { recursive: true })
   writeFileSync(join(dir, 'team.json'), JSON.stringify(st, null, 2), 'utf8')
-  await git(['add', '.relaxcode/team.json'], workspaceRoot)
+  await git(['add', '.absoloo/team.json'], workspaceRoot)
   const commit = await git(['commit', '-m', 'team: update roster and tasks'], workspaceRoot)
   if (!commit.ok && !/nothing to commit/.test(commit.output)) {
     return { ok: false, error: 'commit failed: ' + commit.output.slice(-200) }

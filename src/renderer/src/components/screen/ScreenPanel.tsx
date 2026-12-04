@@ -38,12 +38,12 @@ export function ScreenPanel({ open }: { open: boolean }): JSX.Element {
 
   useEffect(() => {
     let alive = true
-    void window.relaxcode.mcp.list().then((list) => {
+    void window.absoloo.mcp.list().then((list) => {
       if (!alive) return
       setServers(list)
       setActiveServer((current) => current ?? list.find((s) => s.status === 'ready')?.config.name ?? null)
     })
-    return window.relaxcode.mcp.onEvent((event) => {
+    return window.absoloo.mcp.onEvent((event) => {
       if (event.type !== 'state') return
       setServers(event.states)
       setActiveServer((selected) => {
@@ -195,7 +195,7 @@ function LiveView({ server }: { server: string }): JSX.Element {
 
     const start = async (): Promise<void> => {
       setState({ status: 'connecting', error: null, title: null })
-      const source = await window.relaxcode.screen.getSource(server)
+      const source = await window.absoloo.screen.getSource(server)
       if (cancelled) return
       if (!source.ok) {
         setState({ status: 'error', error: 'not-found', title: null })
@@ -238,7 +238,7 @@ function LiveView({ server }: { server: string }): JSX.Element {
     // restarts the stream whenever the window identity changes.
     const watcher = window.setInterval(async () => {
       if (cancelled) return
-      const source = await window.relaxcode.screen.getSource(server)
+      const source = await window.absoloo.screen.getSource(server)
       if (cancelled) return
       if (!source.ok) return // transient: keep the current stream alive
       if (source.sourceId !== lastSourceId.current) {
@@ -257,9 +257,9 @@ function LiveView({ server }: { server: string }): JSX.Element {
   const launchFromHint = async (): Promise<void> => {
     setLaunching(true)
     try {
-      const apps = await window.relaxcode.mcp.detect(server)
+      const apps = await window.absoloo.mcp.detect(server)
       if (apps[0]) {
-        const result = await window.relaxcode.mcp.launch(server, apps[0].exePath)
+        const result = await window.absoloo.mcp.launch(server, apps[0].exePath)
         if (result.ok) window.setTimeout(() => setAttempt((value) => value + 1), 6000)
       }
     } finally {

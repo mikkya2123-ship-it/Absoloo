@@ -46,7 +46,7 @@ const RELEVANCE_STOP_WORDS = new Set([
 ])
 let webSearchFetch: ((input: string, init?: RequestInit) => Promise<Response>) | null = null
 const USER_AGENT =
-  'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36 RelaxCode/0.1'
+  'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36 Absoloo/0.1'
 
 export type WebSearchRecency = 'day' | 'week' | 'month' | 'year'
 

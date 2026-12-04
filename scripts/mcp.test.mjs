@@ -1,7 +1,7 @@
 /**
  * MCP core: config normalisation, Claude Desktop import/export, result
  * flattening and a live round-trip against a mock stdio MCP server through
- * the official SDK client (the same path the RelaxCode manager uses).
+ * the official SDK client (the same path the Absoloo manager uses).
  * Run with: npm run test:mcp
  */
 import { fileURLToPath } from 'node:url'
@@ -317,7 +317,7 @@ const transport = new StdioClientTransport({
   command: process.execPath,
   args: [mockPath]
 })
-const client = new Client({ name: 'relaxcode-test', version: '0.0.0' })
+const client = new Client({ name: 'absoloo-test', version: '0.0.0' })
 try {
   await client.connect(transport)
   const listed = await client.listTools()

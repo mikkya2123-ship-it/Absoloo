@@ -1559,7 +1559,7 @@ export const SETTINGS_CATALOG: SettingDef[] = [
     label: 'settings.notifications.logLevel',
     hint: 'settings.notifications.logLevel.hint',
     control: { kind: 'select', options: options('settings.notifications.logLevel', ['error', 'warn', 'info', 'debug']) },
-    keywords: 'лог уровень relaxcode.log'
+    keywords: 'лог уровень absoloo.log'
   },
   {
     id: 'notifications.logRequests',

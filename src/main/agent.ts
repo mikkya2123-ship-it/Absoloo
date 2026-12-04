@@ -287,7 +287,7 @@ async function buildSystemPrompt(
     )
   }
   parts.push(
-    'You are RelaxCode, an AI software engineering agent working inside a desktop IDE with a file tree, editor and terminal.'
+    'You are Absoloo, an AI software engineering agent working inside a desktop IDE with a file tree, editor and terminal.'
   )
   parts.push(
     `Environment: ${process.platform === 'win32' ? 'Windows' : process.platform}. Today: ${new Date().toISOString().slice(0, 10)}.`

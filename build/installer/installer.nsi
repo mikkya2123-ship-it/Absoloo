@@ -1,4 +1,4 @@
-# Custom RelaxCode installer — fully branded wizard on top of the
+# Custom Absoloo installer — fully branded wizard on top of the
 # electron-builder NSIS machinery. Replaces stock assistedInstaller pages
 # with our own nsDialogs UI (build/installer/ui.nsh) while reusing every
 # update-critical piece from the stock templates:
@@ -178,7 +178,7 @@ FunctionEnd
 
 RequestExecutionLevel user
 
-BrandingText "RelaxCode"
+BrandingText "Absoloo"
 XPStyle off
 # our UI is laid out in raw pixels (CreateWindowExW + pixel-perfect BMPs);
 # without this NSIS processes are DPI-virtualized and Windows scales the
@@ -271,7 +271,7 @@ FunctionEnd
 # ---------------------------------------------------------------- pages -----
 
 # PageEx (no Caption: NSIS concatenates it onto the default window title,
-# which already reads "Установка RelaxCode" / "Setup RelaxCode" via the
+# which already reads "Установка Absoloo" / "Setup Absoloo" via the
 # language file — good enough and always localized)
 PageEx custom
   PageCallbacks showWelcome leaveWelcome
@@ -392,7 +392,7 @@ Section "install" INSTALL_SECTION_ID
   !endif
 
   # for assisted installer run only if silent, because the wizard has the
-  # dedicated "Launch RelaxCode" button for interactive installs
+  # dedicated "Launch Absoloo" button for interactive installs
   ${if} ${isForceRun}
   ${andIf} ${Silent}
     HideWindow

@@ -1,7 +1,7 @@
 import * as monaco from 'monaco-editor'
 import { loader } from '@monaco-editor/react'
 
-monaco.editor.defineTheme('relaxcode-light', {
+monaco.editor.defineTheme('absoloo-light', {
   base: 'vs',
   inherit: true,
   rules: [
@@ -53,7 +53,7 @@ monaco.editor.defineTheme('relaxcode-light', {
   }
 })
 
-monaco.editor.defineTheme('relaxcode-dark', {
+monaco.editor.defineTheme('absoloo-dark', {
   base: 'vs-dark',
   inherit: true,
   rules: [
@@ -109,7 +109,7 @@ loader.config({ monaco })
 
 /** Picks the Monaco theme that matches the interface theme. */
 export function editorThemeName(theme: 'light' | 'dark'): string {
-  return theme === 'dark' ? 'relaxcode-dark' : 'relaxcode-light'
+  return theme === 'dark' ? 'absoloo-dark' : 'absoloo-light'
 }
 
 const ts = monaco.typescript

@@ -1,10 +1,10 @@
 {
-  "name": "relaxcode",
+  "name": "absoloo",
   "version": "0.3.0",
-  "description": "RelaxCode — AI-powered IDE",
+  "description": "Absoloo — AI-powered IDE",
   "main": "./out/main/index.js",
   "author": {
-    "name": "RelaxCode"
+    "name": "Absoloo"
   },
   "license": "MIT",
   "private": true,
@@ -95,7 +95,7 @@
   },
   "build": {
     "appId": "com.relaxcode.ide",
-    "productName": "RelaxCode",
+    "productName": "Absoloo",
     "directories": {
       "output": "dist",
       "buildResources": "build"
@@ -124,7 +124,7 @@
         }
       ],
       "icon": "build/icon.ico",
-      "artifactName": "RelaxCode-Setup-${version}.${ext}"
+      "artifactName": "Absoloo-Setup-${version}.${ext}"
     },
     "nsis": {
       "oneClick": false,
@@ -132,8 +132,8 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "RelaxCode",
-      "uninstallDisplayName": "RelaxCode",
+      "shortcutName": "Absoloo",
+      "uninstallDisplayName": "Absoloo",
       "installerIcon": "build/icon.ico",
       "uninstallerIcon": "build/icon.ico",
       "installerHeaderIcon": "build/icon.ico",
@@ -151,7 +151,7 @@
       {
         "provider": "github",
         "owner": "mikkya2123-ship-it",
-        "repo": "RelaxCode",
+        "repo": "Absoloo",
         "releaseType": "draft"
       }
     ]

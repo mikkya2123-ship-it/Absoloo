@@ -1,8 +1,8 @@
-import type { RelaxCodeApi } from './index'
+import type { AbsolooApi } from './index'
 
 declare global {
   interface Window {
-    relaxcode: RelaxCodeApi
+    absoloo: AbsolooApi
   }
 }
 

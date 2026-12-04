@@ -53,11 +53,11 @@ export const useUiStore = create<UiState>((set) => ({
   openUsage: () => set({ usageOpen: true }),
   closeUsage: () => set({ usageOpen: false }),
   openWorkspace: async () => {
-    const result = await window.relaxcode.workspace.openFolder()
+    const result = await window.absoloo.workspace.openFolder()
     if (result) applyWorkspace(result.path)
   },
   openRecent: async (path) => {
-    const result = await window.relaxcode.workspace.openPath(path)
+    const result = await window.absoloo.workspace.openPath(path)
     if (!result) return false
     applyWorkspace(result.path)
     return true

@@ -19,7 +19,7 @@ function check(label, condition, extra) {
   }
 }
 
-const dir = mkdtempSync(join(tmpdir(), 'relaxcode-exchange-'))
+const dir = mkdtempSync(join(tmpdir(), 'absoloo-exchange-'))
 
 function request(overrides = {}) {
   return {

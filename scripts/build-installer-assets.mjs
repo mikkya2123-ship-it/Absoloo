@@ -1,10 +1,10 @@
 /**
- * Builds the custom installer art for the RelaxCode NSIS wizard — pure
+ * Builds the custom installer art for the Absoloo NSIS wizard — pure
  * Node orchestration, rendering delegated to GDI+ via a small PowerShell
  * runner (scripts/installer-assets.ps1).
  *
- * Reads build/installer/theme.json (colors, texts, geometry), preprocesses
- * the mascot (black background keyed out to alpha), emits a JSON render
+ * Reads build/installer/theme.json (colors, texts, geometry), scales
+ * the brand mark, emits a JSON render
  * spec, invokes the renderer and verifies the produced BMPs. Also writes
  * build/installer/theme.nsh so the NSIS script shares the exact same
  * geometry and colors, and PNG page previews into build/installer/preview/
@@ -50,14 +50,6 @@ mkdirSync(PREVIEW_DIR, { recursive: true })
 
 function keyMascot() {
   const source = decodePng(readFileSync(path.join(ROOT, 'src/renderer/src/assets/app-logo-dark.png')))
-  // The drawing is white strokes on opaque black; alpha = brightness.
-  for (let i = 0; i < source.pixels.length; i += 4) {
-    const a = Math.max(source.pixels[i], source.pixels[i + 1], source.pixels[i + 2])
-    source.pixels[i] = 255
-    source.pixels[i + 1] = 255
-    source.pixels[i + 2] = 255
-    source.pixels[i + 3] = a
-  }
   const small = boxDownsample(source.width, source.height, source.pixels, 2)
   writeFileSync(path.join(ASSETS_DIR, 'mascot-white.png'), encodePng(small.width, small.height, small.pixels))
 }
@@ -172,7 +164,7 @@ function welcomePage(lang) {
     { t: 'line', x1: 360, y1: 0, x2: 360, y2: PAGE_H, color: c('border'), sw: 1 },
     { t: 'glow', cx: 180, cy: 310, rx: 150, ry: 150, color: '#7a6eff24' },
     { t: 'img', src: IMG_ICON, x: 48, y: 48, w: 84, h: 84 },
-    { t: 'text', text: 'RelaxCode', x: 148, y: 74, size: 22, family: FONT.semibold, color: c('fg'), align: 'l' },
+    { t: 'text', text: 'Absoloo', x: 148, y: 74, size: 22, family: FONT.semibold, color: c('fg'), align: 'l' },
     { t: 'img', src: IMG_MASCOT, x: 65, y: 195, w: 230, h: 230 },
     { t: 'text', text: `v${pkg.version}`, x: 180, y: 468, size: 13, family: FONT.medium, color: c('muted'), align: 'c' },
     { t: 'text', text: t.titleLines[lang][0], x: 420, y: 142, size: 28, family: FONT.semibold, color: c('fg'), align: 'l' },
@@ -311,13 +303,13 @@ console.log(`installer assets: ${count} bmp verified + previews in build/install
 // strings are emitted with English fallbacks for all of them (ru overrides).
 const NSIS_LANG_IDS = [1025, 1026, 1027, 1028, 1029, 1030, 1031, 1032, 1033, 1034, 1035, 1036, 1037, 1038, 1039, 1040, 1041, 1042, 1043, 1044, 1045, 1046, 1048, 1049, 1050, 1051, 1052, 1053, 1054, 1055, 1057, 1058, 1059, 1060, 1061, 1062, 1063, 1065, 1066, 1067, 2092, 1069, 1071, 1078, 1079, 1081, 1086, 1089, 1091, 1092, 1104, 1106, 1107, 1110, 1123, 1130, 1136, 1150, 1155, 1169, 1536, 1537, 1538, 2052, 2068, 2070, 2074, 2108, 3082, 3098, 4103, 5146, 9997, 9998, 9999, 33280]
 const LANG_STRINGS = {
-  relaxWindowTitle: { ru: 'RelaxCode — Установка', en: 'RelaxCode — Setup' },
-  relaxUnWindowTitle: { ru: 'RelaxCode — Удаление', en: 'RelaxCode — Uninstall' },
+  relaxWindowTitle: { ru: 'Absoloo — Установка', en: 'Absoloo — Setup' },
+  relaxUnWindowTitle: { ru: 'Absoloo — Удаление', en: 'Absoloo — Uninstall' },
   relaxInstallBtn: { ru: 'Установить', en: 'Install' },
-  relaxLaunch: { ru: 'Запустить RelaxCode', en: 'Launch RelaxCode' },
+  relaxLaunch: { ru: 'Запустить Absoloo', en: 'Launch Absoloo' },
   relaxUninstallBtn: { ru: 'Удалить', en: 'Uninstall' },
   relaxFinishBtn: { ru: 'Готово', en: 'Done' },
-  relaxInstallTitle: { ru: 'Устанавливаем RelaxCode…', en: 'Installing RelaxCode…' },
+  relaxInstallTitle: { ru: 'Устанавливаем Absoloo…', en: 'Installing Absoloo…' },
   relaxSpaceAvailable: { ru: 'Доступно на диске: $R1 ГБ', en: 'Free space: $R1 GB' },
   relaxAdminNote: { ru: 'Потребуются права администратора.', en: 'Administrator rights will be requested.' }
 }

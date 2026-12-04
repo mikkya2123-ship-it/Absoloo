@@ -101,7 +101,7 @@ readline.on('line', (line) => {
       result: {
         protocolVersion: message.params?.protocolVersion ?? PROTOCOL_VERSION,
         capabilities: { tools: {} },
-        serverInfo: { name: 'relaxcode-mock', version: '1.0.0' }
+        serverInfo: { name: 'absoloo-mock', version: '1.0.0' }
       }
     })
     return
@@ -127,4 +127,4 @@ readline.on('line', (line) => {
   })
 })
 
-process.stderr.write('relaxcode-mock: stdio server started\n')
+process.stderr.write('absoloo-mock: stdio server started\n')

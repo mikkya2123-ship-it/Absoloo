@@ -12,7 +12,7 @@ public class WEnum {
   public struct RECT { public int L, T, R, B; }
 }
 "@
-$p = Get-Process | Where-Object { $_.ProcessName -like 'RelaxCode-Setup*' } | Select-Object -First 1
+$p = Get-Process | Where-Object { $_.ProcessName -like 'Absoloo-Setup*' } | Select-Object -First 1
 $parent = $p.MainWindowHandle
 Write-Output "parent: $parent"
 $script:out = New-Object System.Collections.Generic.List[string]

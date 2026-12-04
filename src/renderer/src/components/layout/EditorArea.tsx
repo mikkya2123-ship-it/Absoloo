@@ -19,7 +19,7 @@ function RecentList(): JSX.Element | null {
   useEffect(() => {
     if (workspace) return
     let cancelled = false
-    void window.relaxcode.workspace.recentList().then((list) => {
+    void window.absoloo.workspace.recentList().then((list) => {
       if (!cancelled) setRecent(list)
     })
     return () => {
@@ -39,7 +39,7 @@ function RecentList(): JSX.Element | null {
             type="button"
             onClick={() =>
               void openRecent(path).then((ok) => {
-                if (!ok) void window.relaxcode.workspace.recentList().then(setRecent)
+                if (!ok) void window.absoloo.workspace.recentList().then(setRecent)
               })
             }
             className="flex items-center gap-3 rounded-lg border border-transparent px-3 py-2 text-left transition-colors duration-150 hover:border-border hover:bg-primary/[0.02]"
@@ -66,7 +66,7 @@ function WelcomeScreen(): JSX.Element {
     <div className="flex h-full min-w-0 flex-1 items-center justify-center bg-card animate-fade-in">
       <div className="-mt-12 flex w-full max-w-md flex-col items-center px-6 text-center">
         <AppLogo className="size-20 rounded-[18px] shadow-xs ring-1 ring-black/[0.06] dark:ring-white/10" />
-        <h1 className="mt-5 text-xl font-semibold tracking-[-0.02em]">RelaxCode</h1>
+        <h1 className="mt-5 text-xl font-semibold tracking-[-0.02em]">Absoloo</h1>
         <p className="mt-1 text-[13px] text-muted-foreground">{t('welcome.subtitle')}</p>
         <Button variant="primary" className="mt-6" onClick={() => void openWorkspace()}>
           <FolderOpen className="size-4" />

@@ -6,9 +6,9 @@ import { getSettings } from './store'
 
 const ORDER: LogLevel[] = ['error', 'warn', 'info', 'debug']
 
-/** `<userData>/relaxcode.log`, next to `settings.json`. */
+/** `<userData>/absoloo.log`, next to `settings.json`. */
 export function logFilePath(): string {
-  return join(app.getPath('userData'), 'relaxcode.log')
+  return join(app.getPath('userData'), 'absoloo.log')
 }
 
 /**

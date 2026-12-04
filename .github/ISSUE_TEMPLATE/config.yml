@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
   - name: Questions and ideas
-    url: https://github.com/mikkya2123-ship-it/RelaxCode/discussions
+    url: https://github.com/mikkya2123-ship-it/Absoloo/discussions
     about: Ask for help, share a workflow or discuss an idea before opening an issue.
   - name: Security vulnerability
-    url: https://github.com/mikkya2123-ship-it/RelaxCode/security/advisories/new
+    url: https://github.com/mikkya2123-ship-it/Absoloo/security/advisories/new
     about: Report security problems privately. Do not post secrets in a public issue.

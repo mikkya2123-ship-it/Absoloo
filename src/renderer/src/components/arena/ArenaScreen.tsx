@@ -162,7 +162,7 @@ function FeedBox({
 export function ArenaScreen(): JSX.Element | null {
   const t = useT()
   const applyContestant = async (contestantId: number): Promise<void> => {
-    const result = await window.relaxcode.arena.pick(contestantId)
+    const result = await window.absoloo.arena.pick(contestantId)
     if (result.ok) {
       useArenaStore.getState().reset()
       useArenaStore.getState().closeArena()
@@ -322,7 +322,7 @@ export function ArenaScreen(): JSX.Element | null {
       maxSteps: entrant.maxSteps,
       prompt: entrant.prompt
     }))
-    const result = await window.relaxcode.arena.start(
+    const result = await window.absoloo.arena.start(
       task.trim(),
       attachments.filter((item) => item.status === 'ready'),
       payload
@@ -347,7 +347,7 @@ export function ArenaScreen(): JSX.Element | null {
               variant="destructive"
               size="sm"
               className="h-8 text-[13px]"
-              onClick={() => window.relaxcode.arena.cancel()}
+              onClick={() => window.absoloo.arena.cancel()}
             >
               {t('arena.cancel')}
             </Button>
@@ -775,7 +775,7 @@ export function ArenaScreen(): JSX.Element | null {
                           setSitePreview(live)
                           return
                         }
-                        const result = await window.relaxcode.arena.preview(contestant.id)
+                        const result = await window.absoloo.arena.preview(contestant.id)
                         if (result.ok && result.url) setSitePreview(result.url)
                         else
                           toast(
@@ -970,7 +970,7 @@ export function ArenaScreen(): JSX.Element | null {
         onOpenChange={(next) => {
           if (!next) {
             setSitePreview(null)
-            window.relaxcode.arena.previewStop()
+            window.absoloo.arena.previewStop()
           }
         }}
       >

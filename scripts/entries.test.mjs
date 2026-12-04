@@ -88,7 +88,7 @@ check('relative leaves an outside path alone', relativeTo('/root', '/elsewhere/a
 
 /* -------------------------------- real files -------------------------------- */
 
-const root = await mkdtemp(join(tmpdir(), 'relaxcode-ops-'))
+const root = await mkdtemp(join(tmpdir(), 'absoloo-ops-'))
 const trashed = []
 const revealed = []
 const ops = createFileOps({

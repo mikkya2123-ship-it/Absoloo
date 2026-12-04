@@ -48,13 +48,13 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
   modelsError: null,
 
   load: async () => {
-    const settings = await window.relaxcode.settings.get()
+    const settings = await window.absoloo.settings.get()
     get().applySettings(settings)
     return settings
   },
 
   save: async (patch) => {
-    const result = await window.relaxcode.settings.set(patch)
+    const result = await window.absoloo.settings.set(patch)
     if (result.ok) {
       get().applySettings(result.settings)
       return { ok: true }
@@ -81,17 +81,17 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
   },
 
   resetAll: async () => {
-    const settings = await window.relaxcode.settings.reset()
+    const settings = await window.absoloo.settings.reset()
     get().applySettings(settings)
     return { ok: true }
   },
 
   exportFile: async () => {
-    return await window.relaxcode.settings.exportFile()
+    return await window.absoloo.settings.exportFile()
   },
 
   importFile: async () => {
-    const result = await window.relaxcode.settings.importFile()
+    const result = await window.absoloo.settings.importFile()
     if (result.ok) {
       get().applySettings(result.settings)
       return { ok: true }
@@ -113,7 +113,7 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
     set({ modelsState: 'loading', modelsError: null })
     try {
       const settings = state.settings ?? (await get().load())
-      const result = await window.relaxcode.models.list({ baseUrl: settings.baseUrl })
+      const result = await window.absoloo.models.list({ baseUrl: settings.baseUrl })
       if (result.ok) set({ models: result.models, modelsState: 'ok', modelsError: null })
       else set({ models: [], modelsState: 'error', modelsError: result.error ?? null })
     } catch (error) {

@@ -180,7 +180,7 @@ const HISTORY_LIMIT = 40
 const MODE_KEY = 'relaxcode.chatMode'
 const THINKING_KEY = 'relaxcode.chatThinking'
 const STORAGE_KEY = 'relaxcode.chats.v1'
-/** Keys used before the EasyCode → RelaxCode rename; read as a one-time fallback. */
+/** Keys used before the EasyCode → Absoloo rename; read as a one-time fallback. */
 const LEGACY_MODE_KEY = 'easycode.chatMode'
 const LEGACY_STORAGE_KEY = 'easycode.chats.v1'
 
@@ -709,7 +709,7 @@ export const useChatStore = create<ChatState>((set, get) => {
       if (!target) return
       // The run lives in the main process: stop it, otherwise its events have
       // nowhere to land.
-      if (target.streaming) window.relaxcode.chat.abort()
+      if (target.streaming) window.absoloo.chat.abort()
       set((state) => {
         const remaining = state.chats.filter((chat) => chat.id !== id)
         if (remaining.length === 0) {
@@ -723,7 +723,7 @@ export const useChatStore = create<ChatState>((set, get) => {
     },
 
     clearAll: () => {
-      if (get().chats.some((chat) => chat.streaming)) window.relaxcode.chat.abort()
+      if (get().chats.some((chat) => chat.streaming)) window.absoloo.chat.abort()
       clearStoredChats()
       const chat = newSession(readMode())
       set(activate([chat], chat))
@@ -804,7 +804,7 @@ export const useChatStore = create<ChatState>((set, get) => {
         notice: null
       }))
 
-      window.relaxcode.chat
+      window.absoloo.chat
         .send({
           requestId,
           mode: active.mode,
@@ -831,7 +831,7 @@ export const useChatStore = create<ChatState>((set, get) => {
 
     stop: () => {
       flushStreaming()
-      if (get().chats.some((chat) => chat.streaming)) window.relaxcode.chat.abort()
+      if (get().chats.some((chat) => chat.streaming)) window.absoloo.chat.abort()
     },
 
     enqueue: (text) => {
@@ -866,7 +866,7 @@ export const useChatStore = create<ChatState>((set, get) => {
       if (trimmed.length === 0) return false
       const chat = activeSession()
       if (!chat.streaming || chat.requestId === null) return false
-      const result = await window.relaxcode.chat.steer(trimmed)
+      const result = await window.absoloo.chat.steer(trimmed)
       // The transcript entry arrives with the run's own `steer` event.
       return result.injected
     },
@@ -875,7 +875,7 @@ export const useChatStore = create<ChatState>((set, get) => {
       const chat = activeSession()
       const next = !chat.paused
       patch(chat.id, (session) => ({ ...session, paused: next }))
-      void window.relaxcode.chat.pause(next)
+      void window.absoloo.chat.pause(next)
     },
 
     toggleNight: () => {
@@ -884,7 +884,7 @@ export const useChatStore = create<ChatState>((set, get) => {
     },
 
     stopProcess: (id) => {
-      void window.relaxcode.servers
+      void window.absoloo.servers
         .stop(id)
         .then((processes) => set({ processes }))
         .catch(() => {
@@ -894,7 +894,7 @@ export const useChatStore = create<ChatState>((set, get) => {
 
     loadProcesses: async () => {
       try {
-        const processes = await window.relaxcode.servers.list()
+        const processes = await window.absoloo.servers.list()
         set({ processes })
       } catch {
         // The process registry is unavailable (e.g. a stale preload); not fatal.
@@ -905,7 +905,7 @@ export const useChatStore = create<ChatState>((set, get) => {
       const request = get().pendingApproval
       if (!request) return
       patch(get().activeChatId, (chat) => ({ ...chat, pendingApproval: null }))
-      window.relaxcode.chat.respondApproval({
+      window.absoloo.chat.respondApproval({
         approvalId: request.approvalId,
         decision,
         ...(editedArgs ? { editedArgs } : {})
@@ -916,7 +916,7 @@ export const useChatStore = create<ChatState>((set, get) => {
       const question = get().pendingQuestion
       if (!question) return
       patch(get().activeChatId, (chat) => ({ ...chat, pendingQuestion: null }))
-      window.relaxcode.chat.replyUser({ questionId: question.questionId, text })
+      window.absoloo.chat.replyUser({ questionId: question.questionId, text })
     },
 
     handleEvent: (event) => {
@@ -1219,7 +1219,7 @@ export const useChatStore = create<ChatState>((set, get) => {
     },
 
     reset: () => {
-      if (get().streaming) window.relaxcode.chat.abort()
+      if (get().streaming) window.absoloo.chat.abort()
       patch(get().activeChatId, (chat) => ({
         ...chat,
         title: '',

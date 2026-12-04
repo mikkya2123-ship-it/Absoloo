@@ -318,6 +318,6 @@ const api = {
   }
 }
 
-export type RelaxCodeApi = typeof api
+export type AbsolooApi = typeof api
 
-contextBridge.exposeInMainWorld('relaxcode', api)
+contextBridge.exposeInMainWorld('absoloo', api)

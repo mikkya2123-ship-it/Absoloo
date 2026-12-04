@@ -1,6 +1,6 @@
 param(
   [string]$Action = "shot",
-  [string]$OutFile = "D:\Project\RelaxCode\build\installer\shot.png",
+  [string]$OutFile = "D:\Project\Absoloo\build\installer\shot.png",
   [int]$X = 0,
   [int]$Y = 0
 )
@@ -18,7 +18,7 @@ public class Win {
 }
 "@
 
-$proc = Get-Process | Where-Object { ($_.ProcessName -like 'RelaxCode-Setup*' -or $_.MainWindowTitle -like '*RelaxCode*') } | Select-Object -First 1
+$proc = Get-Process | Where-Object { ($_.ProcessName -like 'Absoloo-Setup*' -or $_.MainWindowTitle -like '*Absoloo*') } | Select-Object -First 1
 
 if ($Action -eq "click") {
   [Win]::SetCursorPos($X, $Y) | Out-Null

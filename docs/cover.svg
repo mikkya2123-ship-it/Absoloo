@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="title desc">
-  <title id="title">RelaxCode — AI IDE for Windows</title>
-  <desc id="desc">A dark editorial banner showing RelaxCode beside an agent workspace.</desc>
+  <title id="title">Absoloo — AI IDE for Windows</title>
+  <desc id="desc">A dark editorial banner showing Absoloo beside an agent workspace.</desc>
   <defs>
     <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
       <path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity=".035"/>
@@ -16,7 +16,7 @@
       <path d="M20 7c-9 5-14 15-12 25 2 11 11 19 22 20 12 1 23-7 26-18 3-10-1-21-10-27"/>
       <path d="M20 7l5 11 10-8 1 13 13-2-6 12 10 7-13 4 1 13-11-7-8 10-2-13-13 2 6-12-10-7 13-4-1-13z"/>
     </g>
-    <text x="74" y="42" fill="#f4f4f5" font-family="Segoe UI,Arial,sans-serif" font-size="25" font-weight="700">RelaxCode</text>
+    <text x="74" y="42" fill="#f4f4f5" font-family="Segoe UI,Arial,sans-serif" font-size="25" font-weight="700">Absoloo</text>
   </g>
 
   <text x="72" y="205" fill="#6ee7b7" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" letter-spacing="3">OPEN-SOURCE · WINDOWS · BYOK</text>
@@ -42,7 +42,7 @@
     <circle cx="758" cy="100" r="5" fill="#6ee7b7"/>
     <circle cx="778" cy="100" r="5" fill="#52525b"/>
     <circle cx="798" cy="100" r="5" fill="#52525b"/>
-    <text x="832" y="106" fill="#a1a1aa" font-family="Segoe UI,Arial,sans-serif" font-size="13">PROJECT / RELAXCODE</text>
+    <text x="832" y="106" fill="#a1a1aa" font-family="Segoe UI,Arial,sans-serif" font-size="13">PROJECT / ABSOLOO</text>
     <rect x="730" y="126" width="150" height="440" fill="#151518"/>
     <path d="M880 126v440" stroke="#2d2d32"/>
     <g font-family="Consolas,monospace" font-size="13">

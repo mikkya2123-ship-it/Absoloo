@@ -72,7 +72,7 @@ export const useTerminalStore = create<TerminalState>((set, get) => {
     history: [],
 
     subscribe: () =>
-      window.relaxcode.term.onOutput((event) => {
+      window.absoloo.term.onOutput((event) => {
         const current = pendingOutput.get(event.id)
         if (current) {
           current.text += event.text
@@ -85,7 +85,7 @@ export const useTerminalStore = create<TerminalState>((set, get) => {
 
     refresh: async () => {
       flushOutput()
-      const { sessions, agentLog } = await window.relaxcode.term.list()
+      const { sessions, agentLog } = await window.absoloo.term.list()
       set((state) => {
         const lines = { ...state.lines }
         if (agentLog.length > 0 && (lines.agent?.length ?? 0) === 0) {
@@ -104,7 +104,7 @@ export const useTerminalStore = create<TerminalState>((set, get) => {
     },
 
     create: async () => {
-      const session = await window.relaxcode.term.create()
+      const session = await window.absoloo.term.create()
       set((state) => ({
         sessions: [...state.sessions.filter((item) => item.id !== session.id), session],
         activeId: session.id,
@@ -114,7 +114,7 @@ export const useTerminalStore = create<TerminalState>((set, get) => {
 
     close: (id) => {
       flushOutput()
-      window.relaxcode.term.close(id)
+      window.absoloo.term.close(id)
       set((state) => {
         const sessions = state.sessions.filter((item) => item.id !== id)
         const lines = { ...state.lines }
@@ -134,7 +134,7 @@ export const useTerminalStore = create<TerminalState>((set, get) => {
       if (!id) return
       // The echo must land after the output that arrived before it.
       flushOutput()
-      window.relaxcode.term.input(id, line)
+      window.absoloo.term.input(id, line)
       set((state) => ({
         // The panel frames this echo instead of drawing a bare prompt line.
         lines: append(state.lines, id, feedLine('command', line)),
@@ -145,7 +145,7 @@ export const useTerminalStore = create<TerminalState>((set, get) => {
 
     stop: () => {
       const id = get().activeId
-      if (id) window.relaxcode.term.stop(id)
+      if (id) window.absoloo.term.stop(id)
     },
 
     clearActive: () => {

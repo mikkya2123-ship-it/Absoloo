@@ -120,7 +120,7 @@ export function SettingsScreen(): JSX.Element {
         return
       }
       if (action === 'reveal') {
-        window.relaxcode.settings.reveal()
+        window.absoloo.settings.reveal()
         return
       }
       if (action === 'reset') {

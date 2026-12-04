@@ -1,7 +1,7 @@
 {
-  "assetsDir": "D:\\Project\\RelaxCode\\build\\installer\\assets",
-  "previewDir": "D:\\Project\\RelaxCode\\build\\installer\\preview",
-  "fontFile": "D:\\Project\\RelaxCode\\build\\installer\\fonts\\Manrope.ttf",
+  "assetsDir": "D:\\Project\\Absoloo\\build\\installer\\assets",
+  "previewDir": "D:\\Project\\Absoloo\\build\\installer\\preview",
+  "fontFile": "D:\\Project\\Absoloo\\build\\installer\\fonts\\Manrope.ttf",
   "files": [
     {
       "name": "cb-off.bmp",
@@ -104,7 +104,7 @@
         },
         {
           "t": "img",
-          "src": "D:\\Project\\RelaxCode\\build\\icon-256.png",
+          "src": "D:\\Project\\Absoloo\\build\\icon-256.png",
           "x": 48,
           "y": 48,
           "w": 84,
@@ -112,7 +112,7 @@
         },
         {
           "t": "text",
-          "text": "RelaxCode",
+          "text": "Absoloo",
           "x": 148,
           "y": 74,
           "size": 22,
@@ -122,7 +122,7 @@
         },
         {
           "t": "img",
-          "src": "D:\\Project\\RelaxCode\\build\\installer\\assets\\mascot-white.png",
+          "src": "D:\\Project\\Absoloo\\build\\installer\\assets\\mascot-white.png",
           "x": 65,
           "y": 195,
           "w": 230,
@@ -150,7 +150,7 @@
         },
         {
           "t": "text",
-          "text": "в RelaxCode",
+          "text": "в Absoloo",
           "x": 420,
           "y": 180,
           "size": 28,
@@ -313,7 +313,7 @@
         },
         {
           "t": "text",
-          "text": "RelaxCode",
+          "text": "Absoloo",
           "x": 72,
           "y": 140,
           "size": 13,
@@ -532,7 +532,7 @@
         },
         {
           "t": "img",
-          "src": "D:\\Project\\RelaxCode\\build\\installer\\assets\\mascot-white.png",
+          "src": "D:\\Project\\Absoloo\\build\\installer\\assets\\mascot-white.png",
           "x": 380,
           "y": 122,
           "w": 200,
@@ -550,7 +550,7 @@
         },
         {
           "t": "text",
-          "text": "RelaxCode установлен. Приятной работы!",
+          "text": "Absoloo установлен. Приятной работы!",
           "x": 480,
           "y": 396,
           "size": 15,
@@ -583,7 +583,7 @@
         },
         {
           "t": "img",
-          "src": "D:\\Project\\RelaxCode\\build\\installer\\assets\\mascot-white.png",
+          "src": "D:\\Project\\Absoloo\\build\\installer\\assets\\mascot-white.png",
           "x": 410,
           "y": 85,
           "w": 140,
@@ -591,7 +591,7 @@
         },
         {
           "t": "text",
-          "text": "Удалить RelaxCode?",
+          "text": "Удалить Absoloo?",
           "x": 480,
           "y": 268,
           "size": 26,
@@ -644,7 +644,7 @@
         },
         {
           "t": "img",
-          "src": "D:\\Project\\RelaxCode\\build\\installer\\assets\\mascot-white.png",
+          "src": "D:\\Project\\Absoloo\\build\\installer\\assets\\mascot-white.png",
           "x": 420,
           "y": 128,
           "w": 120,
@@ -652,7 +652,7 @@
         },
         {
           "t": "text",
-          "text": "RelaxCode удалён",
+          "text": "Absoloo удалён",
           "x": 480,
           "y": 292,
           "size": 26,
@@ -662,7 +662,7 @@
         },
         {
           "t": "text",
-          "text": "Спасибо, что пользовались RelaxCode.",
+          "text": "Спасибо, что пользовались Absoloo.",
           "x": 480,
           "y": 340,
           "size": 14,
@@ -713,7 +713,7 @@
         },
         {
           "t": "img",
-          "src": "D:\\Project\\RelaxCode\\build\\icon-256.png",
+          "src": "D:\\Project\\Absoloo\\build\\icon-256.png",
           "x": 48,
           "y": 48,
           "w": 84,
@@ -721,7 +721,7 @@
         },
         {
           "t": "text",
-          "text": "RelaxCode",
+          "text": "Absoloo",
           "x": 148,
           "y": 74,
           "size": 22,
@@ -731,7 +731,7 @@
         },
         {
           "t": "img",
-          "src": "D:\\Project\\RelaxCode\\build\\installer\\assets\\mascot-white.png",
+          "src": "D:\\Project\\Absoloo\\build\\installer\\assets\\mascot-white.png",
           "x": 65,
           "y": 195,
           "w": 230,
@@ -759,7 +759,7 @@
         },
         {
           "t": "text",
-          "text": "RelaxCode",
+          "text": "Absoloo",
           "x": 420,
           "y": 180,
           "size": 28,
@@ -922,7 +922,7 @@
         },
         {
           "t": "text",
-          "text": "RelaxCode",
+          "text": "Absoloo",
           "x": 72,
           "y": 140,
           "size": 13,
@@ -1121,7 +1121,7 @@
         },
         {
           "t": "img",
-          "src": "D:\\Project\\RelaxCode\\build\\installer\\assets\\mascot-white.png",
+          "src": "D:\\Project\\Absoloo\\build\\installer\\assets\\mascot-white.png",
           "x": 380,
           "y": 122,
           "w": 200,
@@ -1139,7 +1139,7 @@
         },
         {
           "t": "text",
-          "text": "RelaxCode has been installed. Enjoy!",
+          "text": "Absoloo has been installed. Enjoy!",
           "x": 480,
           "y": 396,
           "size": 15,
@@ -1172,7 +1172,7 @@
         },
         {
           "t": "img",
-          "src": "D:\\Project\\RelaxCode\\build\\installer\\assets\\mascot-white.png",
+          "src": "D:\\Project\\Absoloo\\build\\installer\\assets\\mascot-white.png",
           "x": 410,
           "y": 85,
           "w": 140,
@@ -1180,7 +1180,7 @@
         },
         {
           "t": "text",
-          "text": "Uninstall RelaxCode?",
+          "text": "Uninstall Absoloo?",
           "x": 480,
           "y": 268,
           "size": 26,
@@ -1233,7 +1233,7 @@
         },
         {
           "t": "img",
-          "src": "D:\\Project\\RelaxCode\\build\\installer\\assets\\mascot-white.png",
+          "src": "D:\\Project\\Absoloo\\build\\installer\\assets\\mascot-white.png",
           "x": 420,
           "y": 128,
           "w": 120,
@@ -1241,7 +1241,7 @@
         },
         {
           "t": "text",
-          "text": "RelaxCode was removed",
+          "text": "Absoloo was removed",
           "x": 480,
           "y": 292,
           "size": 26,
@@ -1251,7 +1251,7 @@
         },
         {
           "t": "text",
-          "text": "Thanks for using RelaxCode.",
+          "text": "Thanks for using Absoloo.",
           "x": 480,
           "y": 340,
           "size": 14,

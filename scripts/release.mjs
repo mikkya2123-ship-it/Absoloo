@@ -20,7 +20,7 @@ import { fileURLToPath } from 'node:url'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
 const OWNER = 'mikkya2123-ship-it'
-const REPO = 'RelaxCode'
+const REPO = 'Absoloo'
 
 function fail(message) {
   throw new Error(message)
@@ -53,7 +53,7 @@ async function releases(token) {
     headers: {
       accept: 'application/vnd.github+json',
       authorization: `Bearer ${token}`,
-      'user-agent': 'relaxcode-release'
+      'user-agent': 'absoloo-release'
     }
   })
   if (!response.ok) fail(`GitHub ответил ${response.status} на список релизов`)
@@ -72,7 +72,7 @@ async function main() {
   // ассеты уже установленного релиза, и обновление сломалось бы у всех.
   const existing = (await releases(token)).find((release) => release.tag_name === tag)
   if (existing) fail(`релиз ${tag} уже существует — поднимите "version" в package.json`)
-  console.log(`\n▶ выпускаем RelaxCode ${version}`)
+  console.log(`\n▶ выпускаем Absoloo ${version}`)
 
   const env = { ...process.env, GH_TOKEN: token }
   run('npm run build', env, 'сборка приложения (out/)')
@@ -91,7 +91,7 @@ async function main() {
   const release = (await releases(token)).find((item) => item.tag_name === tag)
   if (!release) fail(`релиз ${tag} не появился на GitHub`)
   const assets = release.assets.map((asset) => asset.name)
-  for (const required of ['latest.yml', `RelaxCode-Setup-${version}.exe`]) {
+  for (const required of ['latest.yml', `Absoloo-Setup-${version}.exe`]) {
     if (!assets.includes(required)) fail(`в релизе ${tag} нет ${required} (есть: ${assets.join(', ')})`)
   }
 

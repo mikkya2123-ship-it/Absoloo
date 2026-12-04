@@ -294,7 +294,7 @@ export const ru = {
 
   'titlebar.settings': 'Настройки',
   'update.button': 'Обновить {version}',
-  'update.tooltip': 'Доступна новая версия RelaxCode',
+  'update.tooltip': 'Доступна новая версия Absoloo',
   'update.button.downloading': 'Обновление {percent}%',
   'update.button.ready': 'Установить',
   'update.title': 'Доступно обновление {version}',
@@ -424,7 +424,7 @@ export const ru = {
   'settings.cancel': 'Отмена',
   'settings.saved': 'Настройки сохранены',
 
-  'status.version': 'RelaxCode 0.3.0',
+  'status.version': 'Absoloo 0.3.0',
   'status.lines': 'стр.',
 
   'action.cancel': 'Отмена',
@@ -1017,7 +1017,7 @@ export const ru = {
   'settings.notifications.toastSeconds': 'Время показа уведомления',
   'settings.notifications.errorsSticky': 'Не скрывать ошибки автоматически',
   'settings.notifications.logLevel': 'Уровень логирования',
-  'settings.notifications.logLevel.hint': 'Записи пишутся в relaxcode.log в папке данных IDE.',
+  'settings.notifications.logLevel.hint': 'Записи пишутся в absoloo.log в папке данных IDE.',
   'settings.notifications.logLevel.error': 'Ошибки',
   'settings.notifications.logLevel.warn': 'Предупреждения',
   'settings.notifications.logLevel.info': 'Информация',
@@ -1181,7 +1181,7 @@ export const ru = {
   'team.soon.howTitle': 'Как это будет работать',
   'team.soon.how1': 'Ты создаёшь команду: название, описание проекта и список участников — реальные друзья с никами, специальностями и уровнями (стажёр → лид).',
   'team.soon.how2': 'Тимлид собирает доску задач: каждая задача назначена конкретному человеку и отмечена зоной файлов, в которых он работает.',
-  'team.soon.how3': 'Каждый участник открывает RelaxCode у себя, выбирает себя в команде — и ИИ-агент помогает именно ему: знает его роль, его задачи и не лезет в чужую зону.',
+  'team.soon.how3': 'Каждый участник открывает Absoloo у себя, выбирает себя в команде — и ИИ-агент помогает именно ему: знает его роль, его задачи и не лезет в чужую зону.',
   'team.soon.how4': 'Работа ведётся в личной ветке git (team/<ник>): коммиты и пуши — с твоего аккаунта, обновление — общее.',
   'team.soon.how5': 'Готовые ветки собираются в основную, проект публикуется в общий репозиторий на GitHub — бесплатно, по твоему токену.',
   'team.soon.rolesTitle': 'Специальности',
@@ -1209,7 +1209,7 @@ export const ru = {
   'team.nickPlaceholder': 'Ник',
   'team.addMember': 'Добавить участника',
   'team.inviteHint':
-    'Как добавить друга: 1) он устанавливает RelaxCode и регистрируется на github.com; 2) создай репозиторий кнопкой ниже и на сайте GitHub добавь его: Settings → Collaborators; 3) друг вводит здесь свой ник на GitHub, этот репозиторий и свой токен, жмёт «Обновить с GitHub» — и работает с вами. Программировать не нужно.',
+    'Как добавить друга: 1) он устанавливает Absoloo и регистрируется на github.com; 2) создай репозиторий кнопкой ниже и на сайте GitHub добавь его: Settings → Collaborators; 3) друг вводит здесь свой ник на GitHub, этот репозиторий и свой токен, жмёт «Обновить с GitHub» — и работает с вами. Программировать не нужно.',
   'team.levelUp': 'Повысить',
   'team.levelDown': 'Понизить',
   'team.scopePlaceholder': 'Зона ответственности — папки/файлы через запятую (пусто = всё)',
@@ -1284,7 +1284,7 @@ export const ru = {
   'settings.mcp.artcraft.modeHeadless': 'headless',
   'settings.mcp.artcraft.live.title': 'Работа с открытым окном {app}',
   'settings.mcp.artcraft.live.body':
-    'Агент видит тот же документ, что и ты: открывает, меняет и сохраняет его в окне {app}, а не отдельную копию в памяти. RelaxCode открывает окно с каналом управления — если {app} уже был запущен обычным способом, работай в новом окне. После настройки подтверди доверие в карточке сервера.',
+    'Агент видит тот же документ, что и ты: открывает, меняет и сохраняет его в окне {app}, а не отдельную копию в памяти. Absoloo открывает окно с каналом управления — если {app} уже был запущен обычным способом, работай в новом окне. После настройки подтверди доверие в карточке сервера.',
   'settings.mcp.artcraft.live.connected': 'Подключено к открытому окну. Папка: {path}.',
   'settings.mcp.artcraft.live.configured':
     'Live-коннектор настроен на эту папку. Подтверди доверие в карточке сервера и подключи его.',
@@ -1317,9 +1317,9 @@ export const ru = {
   'settings.mcp.artcraft.openLauncher': 'Открыть лаунчер',
   'settings.mcp.artcraft.launcherHint':
     'ArtCraft Launcher ставит и обновляет все приложения коллекции — отсюда их удобно установить.',
-  'settings.mcp.artcraft.partner.title': 'RelaxCode × ArtCraft',
+  'settings.mcp.artcraft.partner.title': 'Absoloo × ArtCraft',
   'settings.mcp.artcraft.partner.body':
-    'Мы добавили всю коллекцию ArtCraft в RelaxCode. Оба проекта open-source и собраны сообществом — предлагаем сделать интеграцию официальной.',
+    'Мы добавили всю коллекцию ArtCraft в Absoloo. Оба проекта open-source и собраны сообществом — предлагаем сделать интеграцию официальной.',
   'settings.mcp.artcraft.partner.copy': 'Скопировать письмо',
   'settings.mcp.artcraft.partner.openIssue': 'Открыть issue',
   'settings.mcp.artcraft.partner.copied': 'Письмо о сотрудничестве в буфере обмена',
@@ -1697,7 +1697,7 @@ export const en: Record<TKey, string> = {
 
   'titlebar.settings': 'Settings',
   'update.button': 'Update {version}',
-  'update.tooltip': 'A new RelaxCode version is available',
+  'update.tooltip': 'A new Absoloo version is available',
   'update.button.downloading': 'Updating {percent}%',
   'update.button.ready': 'Install',
   'update.title': 'Update {version} is available',
@@ -1826,7 +1826,7 @@ export const en: Record<TKey, string> = {
   'settings.cancel': 'Cancel',
   'settings.saved': 'Settings saved',
 
-  'status.version': 'RelaxCode 0.3.0',
+  'status.version': 'Absoloo 0.3.0',
   'status.lines': 'lines',
 
   'action.cancel': 'Cancel',
@@ -2419,7 +2419,7 @@ export const en: Record<TKey, string> = {
   'settings.notifications.toastSeconds': 'How long a toast stays',
   'settings.notifications.errorsSticky': 'Never hide errors automatically',
   'settings.notifications.logLevel': 'Log level',
-  'settings.notifications.logLevel.hint': 'Records go to relaxcode.log in the app data folder.',
+  'settings.notifications.logLevel.hint': 'Records go to absoloo.log in the app data folder.',
   'settings.notifications.logLevel.error': 'Errors',
   'settings.notifications.logLevel.warn': 'Warnings',
   'settings.notifications.logLevel.info': 'Info',
@@ -2584,7 +2584,7 @@ export const en: Record<TKey, string> = {
   'team.soon.howTitle': 'How it will work',
   'team.soon.how1': 'You create the team: name, project description and a list of members — real friends with nicks, specialties and levels (intern to lead).',
   'team.soon.how2': 'The lead fills the task board: every task is assigned to a specific person and marked with the file scope they work in.',
-  'team.soon.how3': 'Each member opens RelaxCode on their machine and picks themselves — the AI agent assists exactly them: it knows their role, their tasks and stays out of other scopes.',
+  'team.soon.how3': 'Each member opens Absoloo on their machine and picks themselves — the AI agent assists exactly them: it knows their role, their tasks and stays out of other scopes.',
   'team.soon.how4': 'The work happens in a personal git branch (team/<nick>): commits and pushes use your account, refresh is shared.',
   'team.soon.how5': 'Finished branches merge into the base one and the project is published to the shared GitHub repository - free, with your token.',
   'team.soon.rolesTitle': 'Specialties',
@@ -2612,7 +2612,7 @@ export const en: Record<TKey, string> = {
   'team.nickPlaceholder': 'Nick',
   'team.addMember': 'Add member',
   'team.inviteHint':
-    'How to add a friend: 1) they install RelaxCode and register on github.com; 2) create the repository with the button below and on the GitHub website add them: Settings → Collaborators; 3) the friend enters their GitHub nick, this repository and their own token here, then presses “Refresh from GitHub” — done. No coding needed.',
+    'How to add a friend: 1) they install Absoloo and register on github.com; 2) create the repository with the button below and on the GitHub website add them: Settings → Collaborators; 3) the friend enters their GitHub nick, this repository and their own token here, then presses “Refresh from GitHub” — done. No coding needed.',
   'team.levelUp': 'Promote',
   'team.levelDown': 'Demote',
   'team.scopePlaceholder': 'File scope — folders/files, comma-separated (empty = all)',
@@ -2687,7 +2687,7 @@ export const en: Record<TKey, string> = {
   'settings.mcp.artcraft.modeHeadless': 'headless',
   'settings.mcp.artcraft.live.title': 'Drive the open {app} window',
   'settings.mcp.artcraft.live.body':
-    'The agent sees the same document you do: it opens, edits and saves it in the {app} window, not a separate in-memory copy. RelaxCode opens a window with the control channel — if {app} was already running normally, work in the new window. Confirm trust in the server card after setup.',
+    'The agent sees the same document you do: it opens, edits and saves it in the {app} window, not a separate in-memory copy. Absoloo opens a window with the control channel — if {app} was already running normally, work in the new window. Confirm trust in the server card after setup.',
   'settings.mcp.artcraft.live.connected': 'Connected to the live window. Folder: {path}.',
   'settings.mcp.artcraft.live.configured':
     'The live connector is configured for this folder. Confirm trust in the server card, then connect it.',
@@ -2720,9 +2720,9 @@ export const en: Record<TKey, string> = {
   'settings.mcp.artcraft.openLauncher': 'Open launcher',
   'settings.mcp.artcraft.launcherHint':
     'ArtCraft Launcher installs and updates every app in the suite — the easiest place to get them.',
-  'settings.mcp.artcraft.partner.title': 'RelaxCode × ArtCraft',
+  'settings.mcp.artcraft.partner.title': 'Absoloo × ArtCraft',
   'settings.mcp.artcraft.partner.body':
-    'We brought the whole ArtCraft suite into RelaxCode. Both projects are open source and community-built — let us make the integration official.',
+    'We brought the whole ArtCraft suite into Absoloo. Both projects are open source and community-built — let us make the integration official.',
   'settings.mcp.artcraft.partner.copy': 'Copy the letter',
   'settings.mcp.artcraft.partner.openIssue': 'Open a GitHub issue',
   'settings.mcp.artcraft.partner.copied': 'Partnership letter copied to the clipboard',

@@ -1,12 +1,12 @@
 name: Ошибка
-description: Сообщить о проблеме в RelaxCode
+description: Сообщить о проблеме в Absoloo
 title: "[Bug]: "
 body:
   - type: input
     id: version
     attributes:
-      label: Версия RelaxCode и Windows
-      placeholder: RelaxCode 0.3.0, Windows 11
+      label: Версия Absoloo и Windows
+      placeholder: Absoloo 0.3.0, Windows 11
     validations:
       required: true
   - type: textarea

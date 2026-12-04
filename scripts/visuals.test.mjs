@@ -42,7 +42,7 @@ check('bytes are formatted', formatBytes(1536) === '2 KB' && formatBytes(3 * 102
 
 /* ------------------------------- workspace ------------------------------- */
 
-const dir = await fs.mkdtemp(join(tmpdir(), 'relaxcode-visuals-'))
+const dir = await fs.mkdtemp(join(tmpdir(), 'absoloo-visuals-'))
 const pngPath = join(dir, 'shot.png')
 const bigPath = join(dir, 'big.png')
 await fs.writeFile(pngPath, PNG)

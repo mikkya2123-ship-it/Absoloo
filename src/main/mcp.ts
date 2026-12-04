@@ -210,7 +210,7 @@ export async function startServer(
   if (!isReconnect) managed.reconnectAttempts = 0
   setStatus(managed, 'starting')
 
-  const client = new Client({ name: 'RelaxCode', version: app.getVersion() })
+  const client = new Client({ name: 'Absoloo', version: app.getVersion() })
   managed.client = client
   // The SDK does not report a dead child on its own: without this watch the
   // UI would keep showing "ready" with a stale tool list until the next call

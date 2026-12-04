@@ -259,7 +259,7 @@ function ExplorerMenu({
         </DropdownMenuItem>
         <DropdownMenuItem
           onSelect={() => {
-            window.relaxcode.entries.reveal(entry ? entry.path : root)
+            window.absoloo.entries.reveal(entry ? entry.path : root)
           }}
         >
           <ExternalLink />

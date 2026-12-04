@@ -840,7 +840,7 @@ async function setupArtCraft(
 
 /**
  * Before connecting a Craft app, make sure its registered folder is the one
- * that is open now. Older RelaxCode versions could register a server with no
+ * that is open now. Older Absoloo versions could register a server with no
  * root at all, and switching projects leaves the previous folder behind; in
  * both cases the server connects, lists its tools, and then refuses every
  * doc_open/doc_save. Re-pointing the server here (same mode, same executable)
@@ -868,7 +868,7 @@ export async function prepareArtCraftForWorkspace(
 
   if (current.length > 0 && sameArtCraftFolder(current, ws)) {
     // The root is fine, but the generated playbook may come from an older
-    // RelaxCode that did not warn about headless sessions.
+    // Absoloo that did not warn about headless sessions.
     refreshArtCraftPlaybook(def.id, ws, mode)
     return { ok: true, error: null, changed: false }
   }
@@ -1007,13 +1007,13 @@ export async function launchApp(
     writeFileSync(
       script,
       [
-        '# Written by RelaxCode: starts the MCP for Blender socket server.',
+        '# Written by Absoloo: starts the MCP for Blender socket server.',
         'import bpy',
         'try:',
         '    bpy.ops.blendermcp.start_server()',
-        '    print("RelaxCode: Blender MCP server started")',
+        '    print("Absoloo: Blender MCP server started")',
         'except Exception as exc:',
-        '    print("RelaxCode: could not auto-start the MCP server:", exc)'
+        '    print("Absoloo: could not auto-start the MCP server:", exc)'
       ].join('\n'),
       'utf8'
     )

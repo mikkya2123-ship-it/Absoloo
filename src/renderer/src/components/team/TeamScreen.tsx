@@ -95,7 +95,7 @@ export function TeamScreen(): JSX.Element | null {
   const [taskAssignee, setTaskAssignee] = useState<string>('')
   const [commitMessage, setCommitMessage] = useState('')
   const [githubOwner, setGithubOwner] = useState('mikkya2123-ship-it')
-  const [githubRepo, setGithubRepo] = useState('RelaxCode')
+  const [githubRepo, setGithubRepo] = useState('Absoloo')
   const [githubToken, setGithubToken] = useState('')
   const [busy, setBusy] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
@@ -110,7 +110,7 @@ export function TeamScreen(): JSX.Element | null {
     setMembers(state.members)
     setGithubOwner(state.github.owner)
     setGithubRepo(state.github.repo)
-    void window.relaxcode.team.meGet().then((info) => setMeId(info.memberId))
+    void window.absoloo.team.meGet().then((info) => setMeId(info.memberId))
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open])
 
@@ -190,7 +190,7 @@ export function TeamScreen(): JSX.Element | null {
       github: state?.github ?? { owner: githubOwner.trim(), repo: githubRepo.trim(), tokenEnc: null }
     }
     useTeamStore.getState().applyEvent({ kind: 'state', state: { ...base, ...(next ?? {}) } })
-    await window.relaxcode.team.save({ ...base, ...(next ?? {}) })
+    await window.absoloo.team.save({ ...base, ...(next ?? {}) })
   }
 
   const setMember = (id: string, patch: Partial<TeamMember>): void => {
@@ -221,13 +221,13 @@ export function TeamScreen(): JSX.Element | null {
 
   const pickMe = async (id: string | null): Promise<void> => {
     setMeId(id)
-    const info = (await window.relaxcode.team.meSet(id)) as { memberId: string | null }
+    const info = (await window.absoloo.team.meSet(id)) as { memberId: string | null }
     setMeId(info.memberId)
   }
 
   const addTask = async (): Promise<void> => {
     if (taskTitle.trim().length === 0 || !meId) return
-    await window.relaxcode.team.taskAdd({
+    await window.absoloo.team.taskAdd({
       title: taskTitle.trim(),
       description: taskDesc.trim(),
       assigneeId: taskAssignee || meId,
@@ -238,13 +238,13 @@ export function TeamScreen(): JSX.Element | null {
   }
 
   const setStatus = async (taskId: string, status: TeamTaskStatus): Promise<void> => {
-    await window.relaxcode.team.taskStatus(taskId, status)
+    await window.absoloo.team.taskStatus(taskId, status)
   }
 
   const commitPush = async (): Promise<void> => {
     setBusy('git')
     setError(null)
-    const result = await window.relaxcode.team.commitPush(commitMessage.trim())
+    const result = await window.absoloo.team.commitPush(commitMessage.trim())
     setBusy(null)
     if (!result.ok) setError(result.error ?? 'error')
     else setCommitMessage('')
@@ -253,7 +253,7 @@ export function TeamScreen(): JSX.Element | null {
   const pull = async (): Promise<void> => {
     setBusy('pull')
     setError(null)
-    const result = await window.relaxcode.team.pull()
+    const result = await window.absoloo.team.pull()
     setBusy(null)
     if (!result.ok) setError(result.error ?? 'error')
   }
@@ -262,7 +262,7 @@ export function TeamScreen(): JSX.Element | null {
     setBusy('roster')
     setError(null)
     await saveTeam()
-    const result = await window.relaxcode.team.rosterPush()
+    const result = await window.absoloo.team.rosterPush()
     setBusy(null)
     if (!result.ok) setError(result.error ?? 'error')
   }
@@ -274,7 +274,7 @@ export function TeamScreen(): JSX.Element | null {
     setBusy('check')
     setError(null)
     setTokenCheck(null)
-    const result = await window.relaxcode.team.githubCheck(
+    const result = await window.absoloo.team.githubCheck(
       githubOwner.trim(),
       githubRepo.trim(),
       githubToken.trim()
@@ -287,7 +287,7 @@ export function TeamScreen(): JSX.Element | null {
     const canPush = result.canPush === true
     setTokenOk(canPush && result.repoAccess === true)
     // Токен сразу сохраняется локально: коммит-пуш сработает без повторного ввода.
-    if (meId) await window.relaxcode.team.meSet(meId, githubToken.trim())
+    if (meId) await window.absoloo.team.meSet(meId, githubToken.trim())
     setTokenCheck(
       (canPush
         ? '✓ Токен рабочий: аккаунт ' + (result.login ?? '?') + ', доступ к репозиторию есть, пуш возможен.'
@@ -303,7 +303,7 @@ export function TeamScreen(): JSX.Element | null {
     setBusy('github')
     setError(null)
     await saveTeam()
-    const result = await window.relaxcode.team.githubCreate(
+    const result = await window.absoloo.team.githubCreate(
       githubOwner.trim(),
       githubRepo.trim(),
       githubToken.trim()
@@ -381,7 +381,7 @@ export function TeamScreen(): JSX.Element | null {
           size="icon-sm"
           aria-label={t('action.removeItem')}
           className={cn(!mine && 'ml-auto')}
-          onClick={() => void window.relaxcode.team.taskRemove(task.id)}
+          onClick={() => void window.absoloo.team.taskRemove(task.id)}
         >
           <X className="size-3.5" />
         </Button>
@@ -404,7 +404,7 @@ export function TeamScreen(): JSX.Element | null {
               variant="default"
               size="sm"
               className="h-8 gap-1.5 text-[12.5px]"
-              onClick={() => void window.relaxcode.workspace.openFolder()}
+              onClick={() => void window.absoloo.workspace.openFolder()}
             >
               {t('team.openFolder')}
             </Button>
@@ -773,7 +773,7 @@ export function TeamScreen(): JSX.Element | null {
                   variant="default"
                   size="sm"
                   className="mt-2 h-7 text-[12px]"
-                  onClick={() => void window.relaxcode.workspace.openFolder()}
+                  onClick={() => void window.absoloo.workspace.openFolder()}
                 >
                   {t('team.openFolder')}
                 </Button>
