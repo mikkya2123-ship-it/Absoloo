@@ -1,24 +1,20 @@
 <div align="center">
 
-<img src="docs/cover.svg" alt="RelaxCode — открытая IDE с ИИ-агентом для Windows" width="100%" />
-
-# RelaxCode
+# Absoloo
 
 **Открытая IDE для Windows, где ИИ может изучать проект, менять код, запускать настоящий терминал, искать в интернете и работать с MCP-приложениями.**
 
-[![Последний релиз](https://img.shields.io/github/v/release/mikkya2123-ship-it/RelaxCode?style=flat-square&color=6ee7b7)](https://github.com/mikkya2123-ship-it/RelaxCode/releases/latest)
-[![Скачивания](https://img.shields.io/github/downloads/mikkya2123-ship-it/RelaxCode/total?style=flat-square&color=60a5fa)](https://github.com/mikkya2123-ship-it/RelaxCode/releases)
+[![Последний релиз](https://img.shields.io/github/v/release/mikkya2123-ship-it/Absoloo?style=flat-square&color=6ee7b7)](https://github.com/mikkya2123-ship-it/Absoloo/releases/latest)
+[![Скачивания](https://img.shields.io/github/downloads/mikkya2123-ship-it/Absoloo/total?style=flat-square&color=60a5fa)](https://github.com/mikkya2123-ship-it/Absoloo/releases)
 [![Лицензия: MIT](https://img.shields.io/badge/license-MIT-8b5cf6?style=flat-square)](LICENSE)
 
-**[Скачать для Windows](https://github.com/mikkya2123-ship-it/RelaxCode/releases/latest)** · [English](README.md) · [Все возможности](docs/FEATURES.md) · [Планы](ROADMAP.md)
+**[Скачать для Windows](https://github.com/mikkya2123-ship-it/Absoloo/releases/latest)** · [English](README.md) · [Все возможности](docs/FEATURES.md) · [Планы](ROADMAP.md)
 
 </div>
 
 ## Одно рабочее пространство вместо ещё одной вкладки с чатом
 
-RelaxCode объединяет редактор Monaco, дерево проекта, терминал и агента, который умеет ими пользоваться. Подключайте своего провайдера и модель, подтверждайте рискованные действия и управляйте внешними приложениями через MCP.
-
-![Главный экран RelaxCode 0.3.0](screenshots/relaxcode-home-0.3.0.png)
+Absoloo объединяет редактор Monaco, дерево проекта, терминал и агента, который умеет ими пользоваться. Подключайте своего провайдера и модель, подтверждайте рискованные действия и управляйте внешними приложениями через MCP.
 
 | Возможность | Что это даёт |
 | :--- | :--- |
@@ -31,8 +27,8 @@ RelaxCode объединяет редактор Monaco, дерево проек�
 
 ## Быстрый старт
 
-1. Скачайте `RelaxCode-Setup-0.3.0.exe` из [последнего релиза](https://github.com/mikkya2123-ship-it/RelaxCode/releases/latest).
-2. Установите RelaxCode на Windows 10 или 11 (x64).
+1. Скачайте установщик для Windows из [последнего релиза](https://github.com/mikkya2123-ship-it/Absoloo/releases/latest).
+2. Установите Absoloo на Windows 10 или 11 (x64).
 3. Откройте **Настройки → Подключения**, выберите провайдера и укажите API-ключ.
 4. Откройте папку проекта и поставьте агенту конкретную задачу.
 
@@ -44,15 +40,15 @@ RelaxCode объединяет редактор Monaco, дерево проек�
 - Каталог на основе [models.dev](https://models.dev) содержит тысячи моделей более чем 200 провайдеров.
 - Поддерживаются OpenAI, Anthropic, Google, OpenRouter, DeepSeek, xAI, Groq, Mistral и свои OpenAI-совместимые API.
 - API-ключи шифруются локально и не попадают в экспорт профилей подключения.
-- Запросы и выбранный контекст проекта отправляются напрямую настроенному вами провайдеру; собственного прокси у RelaxCode нет.
+- Запросы и выбранный контекст проекта отправляются напрямую настроенному вами провайдеру; собственного прокси у Absoloo нет.
 
 ## Разработка
 
 Понадобятся Windows, Node.js 24 и npm.
 
 ```powershell
-git clone https://github.com/mikkya2123-ship-it/RelaxCode.git
-cd RelaxCode
+git clone https://github.com/mikkya2123-ship-it/Absoloo.git
+cd Absoloo
 npm ci
 npm run dev
 ```
@@ -66,6 +62,6 @@ npm run dev
 
 Подробнее: [возможности](docs/FEATURES.md), [планы](ROADMAP.md), [участие в разработке](CONTRIBUTING.md), [история изменений](CHANGELOG.md) и [политика безопасности](SECURITY.md).
 
-Обсудить идею можно в [GitHub Discussions](https://github.com/mikkya2123-ship-it/RelaxCode/discussions), а сообщить об ошибке — через [готовую форму](https://github.com/mikkya2123-ship-it/RelaxCode/issues/new?template=bug_report.yml).
+Обсудить идею можно в [GitHub Discussions](https://github.com/mikkya2123-ship-it/Absoloo/discussions), а сообщить об ошибке — через [готовую форму](https://github.com/mikkya2123-ship-it/Absoloo/issues/new?template=bug_report.yml).
 
-RelaxCode распространяется по [лицензии MIT](LICENSE).
+Absoloo распространяется по [лицензии MIT](LICENSE).
