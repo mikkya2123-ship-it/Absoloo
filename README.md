@@ -12,6 +12,12 @@
 
 </div>
 
+## See Absoloo in action
+
+https://github.com/user-attachments/assets/b515e499-e1a3-4441-95b9-161e278149ca
+
+Scripted walkthrough in the Absoloo IDE. [Open the MP4](docs/absoloo-demo.mp4).
+
 ## One workspace, not another chat tab
 
 Absoloo combines a Monaco editor, project explorer, terminal and an agent that can actually use them. Bring your own provider and model, keep control over risky actions, and connect creative tools through MCP.
